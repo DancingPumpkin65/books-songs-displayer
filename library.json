@@ -390,5 +390,347 @@
     "album": "Jingle Bells",
     "image": "/covers/43.jpg",
     "link": "https://www.deezer.com/track/7810995"
+  },
+  {
+    "id": "b9780143127741",
+    "type": "book",
+    "title": "The Body Keeps the Score",
+    "artist": "Bessel van der Kolk",
+    "color": "#617e81",
+    "image": "/covers/b9780143127741.jpg",
+    "link": "https://openlibrary.org/isbn/9780143127741"
+  },
+  {
+    "id": "b9780141439518",
+    "type": "book",
+    "title": "Pride and Prejudice",
+    "artist": "Jane Austen",
+    "color": "#d5a7a2",
+    "image": "/covers/b9780141439518.jpg",
+    "link": "https://openlibrary.org/isbn/9780141439518"
+  },
+  {
+    "id": "b9780061120084",
+    "type": "book",
+    "title": "To Kill a Mockingbird",
+    "artist": "Harper Lee",
+    "color": "#713321",
+    "image": "/covers/b9780061120084.jpg",
+    "link": "https://openlibrary.org/isbn/9780061120084"
+  },
+  {
+    "id": "b9780307474278",
+    "type": "book",
+    "title": "The Da Vinci Code",
+    "artist": "Dan Brown",
+    "color": "#8e2938",
+    "image": "/covers/b9780307474278.jpg",
+    "link": "https://openlibrary.org/isbn/9780307474278"
+  },
+  {
+    "id": "b9780307454546",
+    "type": "book",
+    "title": "The Girl with the Dragon Tattoo",
+    "artist": "Stieg Larsson",
+    "color": "#35302f",
+    "image": "/covers/b9780307454546.jpg",
+    "link": "https://openlibrary.org/isbn/9780307454546"
+  },
+  {
+    "id": "b9780140449136",
+    "type": "book",
+    "title": "Crime and Punishment",
+    "artist": "Fyodor Dostoevsky",
+    "color": "#8d3936",
+    "image": "/covers/b9780140449136.jpg",
+    "link": "https://openlibrary.org/isbn/9780140449136"
+  },
+  {
+    "id": "b9780156012195",
+    "type": "book",
+    "title": "The Little Prince",
+    "artist": "Antoine de Saint-Exupéry",
+    "color": "#98b2cc",
+    "image": "/covers/b9780156012195.jpg",
+    "link": "https://openlibrary.org/isbn/9780156012195"
+  },
+  {
+    "id": "b9780062315007",
+    "type": "book",
+    "title": "The Alchemist",
+    "artist": "Paulo Coelho",
+    "color": "#db9341",
+    "image": "/covers/b9780062315007.jpg",
+    "link": "https://openlibrary.org/isbn/9780062315007"
+  },
+  {
+    "id": "b9780141439556",
+    "type": "book",
+    "title": "Wuthering Heights",
+    "artist": "Emily Brontë",
+    "color": "#383c53",
+    "image": "/covers/b9780141439556.jpg",
+    "link": "https://openlibrary.org/isbn/9780141439556"
+  },
+  {
+    "id": "b9780679745587",
+    "type": "book",
+    "title": "The Wind-Up Bird Chronicle",
+    "artist": "Haruki Murakami",
+    "color": "#406c74",
+    "image": "/covers/b9780679745587.jpg",
+    "link": "https://openlibrary.org/isbn/9780679745587"
+  },
+  {
+    "id": "b9780141439600",
+    "type": "book",
+    "title": "Jane Eyre",
+    "artist": "Charlotte Brontë",
+    "color": "#4d3e3b",
+    "image": "/covers/b9780141439600.jpg",
+    "link": "https://openlibrary.org/isbn/9780141439600"
+  },
+  {
+    "id": "b9781400033416",
+    "type": "book",
+    "title": "Beloved",
+    "artist": "Toni Morrison",
+    "color": "#8e3a53",
+    "image": "/covers/b9781400033416.jpg",
+    "link": "https://openlibrary.org/isbn/9781400033416"
+  },
+  {
+    "id": "b9780141439471",
+    "type": "book",
+    "title": "Frankenstein",
+    "artist": "Mary Shelley",
+    "color": "#51582e",
+    "image": "/covers/b9780141439471.jpg",
+    "link": "https://openlibrary.org/isbn/9780141439471"
+  },
+  {
+    "id": "b9781400079278",
+    "type": "book",
+    "title": "Kafka on the Shore",
+    "artist": "Haruki Murakami",
+    "color": "#233f51",
+    "image": "/covers/b9781400079278.jpg",
+    "link": "https://openlibrary.org/isbn/9781400079278"
+  },
+  {
+    "id": "b9780307387899",
+    "type": "book",
+    "title": "The Road",
+    "artist": "Cormac McCarthy",
+    "color": "#abb439",
+    "image": "/covers/b9780307387899.jpg",
+    "link": "https://openlibrary.org/isbn/9780307387899"
+  },
+  {
+    "id": "b9780307389732",
+    "type": "book",
+    "title": "Love in the Time of Cholera",
+    "artist": "Gabriel García Márquez",
+    "color": "#b9572e",
+    "image": "/covers/b9780307389732.jpg",
+    "link": "https://openlibrary.org/isbn/9780307389732"
+  },
+  {
+    "id": "b9780142437247",
+    "type": "book",
+    "title": "Moby-Dick",
+    "artist": "Herman Melville",
+    "color": "#253e5e",
+    "image": "/covers/b9780142437247.jpg",
+    "link": "https://openlibrary.org/isbn/9780142437247"
+  },
+  {
+    "id": "b9780060883287",
+    "type": "book",
+    "title": "One Hundred Years of Solitude",
+    "artist": "Gabriel García Márquez",
+    "color": "#687d5e",
+    "image": "/covers/b9780060883287.jpg",
+    "link": "https://openlibrary.org/isbn/9780060883287"
+  },
+  {
+    "id": "b9780375704024",
+    "type": "book",
+    "title": "Norwegian Wood",
+    "artist": "Haruki Murakami",
+    "color": "#a73134",
+    "image": "/covers/b9780375704024.jpg",
+    "link": "https://openlibrary.org/isbn/9780375704024"
+  },
+  {
+    "id": "b9780375703768",
+    "type": "book",
+    "title": "House of Leaves",
+    "artist": "Mark Z. Danielewski",
+    "color": "#31363f",
+    "image": "/covers/b9780375703768.jpg",
+    "link": "https://openlibrary.org/isbn/9780375703768"
+  },
+  {
+    "id": "b9780385490818",
+    "type": "book",
+    "title": "The Handmaid’s Tale",
+    "artist": "Margaret Atwood",
+    "color": "#a21f2a",
+    "image": "/covers/b9780385490818.jpg",
+    "link": "https://openlibrary.org/isbn/9780385490818"
+  },
+  {
+    "id": "b9780316769488",
+    "type": "book",
+    "title": "The Catcher in the Rye",
+    "artist": "J. D. Salinger",
+    "color": "#b44836",
+    "image": "/covers/b9780316769488.jpg",
+    "link": "https://openlibrary.org/isbn/9780316769488"
+  },
+  {
+    "id": "b9780060850524",
+    "type": "book",
+    "title": "Brave New World",
+    "artist": "Aldous Huxley",
+    "color": "#345d7a",
+    "image": "/covers/b9780060850524.jpg",
+    "link": "https://openlibrary.org/isbn/9780060850524"
+  },
+  {
+    "id": "b9780345391803",
+    "type": "book",
+    "title": "The Hitchhiker’s Guide to the Galaxy",
+    "artist": "Douglas Adams",
+    "color": "#234942",
+    "image": "/covers/b9780345391803.jpg",
+    "link": "https://openlibrary.org/isbn/9780345391803"
+  },
+  {
+    "id": "b9780385737951",
+    "type": "book",
+    "title": "The Maze Runner",
+    "artist": "James Dashner",
+    "color": "#485344",
+    "image": "/covers/b9780385737951.jpg",
+    "link": "https://openlibrary.org/isbn/9780385737951"
+  },
+  {
+    "id": "b9780307588371",
+    "type": "book",
+    "title": "Gone Girl",
+    "artist": "Gillian Flynn",
+    "color": "#212534",
+    "image": "/covers/b9780307588371.jpg",
+    "link": "https://openlibrary.org/isbn/9780307588371"
+  },
+  {
+    "id": "b9780593135204",
+    "type": "book",
+    "title": "Project Hail Mary",
+    "artist": "Andy Weir",
+    "color": "#a25c38",
+    "image": "/covers/b9780593135204.jpg",
+    "link": "https://openlibrary.org/isbn/9780593135204"
+  },
+  {
+    "id": "b9780316346627",
+    "type": "book",
+    "title": "The Tipping Point",
+    "artist": "Malcolm Gladwell",
+    "color": "#71463d",
+    "image": "/covers/b9780316346627.jpg",
+    "link": "https://openlibrary.org/isbn/9780316346627"
+  },
+  {
+    "id": "b9780441172696",
+    "type": "book",
+    "title": "Dune Messiah",
+    "artist": "Frank Herbert",
+    "color": "#9c6d41",
+    "image": "/covers/b9780441172696.jpg",
+    "link": "https://openlibrary.org/isbn/9780441172696"
+  },
+  {
+    "id": "b9780062073488",
+    "type": "book",
+    "title": "And Then There Were None",
+    "artist": "Agatha Christie",
+    "color": "#7b353d",
+    "image": "/covers/b9780062073488.jpg",
+    "link": "https://openlibrary.org/isbn/9780062073488"
+  },
+  {
+    "id": "b9780544003415",
+    "type": "book",
+    "title": "The Lord of the Rings",
+    "artist": "J.R.R. Tolkien",
+    "color": "#52583d",
+    "image": "/covers/b9780544003415.jpg",
+    "link": "https://openlibrary.org/isbn/9780544003415"
+  },
+  {
+    "id": "b9780439708180",
+    "type": "book",
+    "title": "Harry Potter and the Sorcerer's Stone",
+    "artist": "J. K. Rowling",
+    "color": "#493858",
+    "image": "/covers/b9780439708180.jpg",
+    "link": "https://openlibrary.org/isbn/9780439708180"
+  },
+  {
+    "id": "b9780307743657",
+    "type": "book",
+    "title": "The Shining",
+    "artist": "Stephen King",
+    "color": "#cc8636",
+    "image": "/covers/b9780307743657.jpg",
+    "link": "https://openlibrary.org/isbn/9780307743657"
+  },
+  {
+    "id": "b9780307476463",
+    "type": "book",
+    "title": "1Q84",
+    "artist": "Haruki Murakami",
+    "color": "#d1c3b6",
+    "image": "/covers/b9780307476463.jpg",
+    "link": "https://openlibrary.org/isbn/9780307476463"
+  },
+  {
+    "id": "b9780141439846",
+    "type": "book",
+    "title": "Dracula",
+    "artist": "Bram Stoker",
+    "color": "#841e38",
+    "image": "/covers/b9780141439846.jpg",
+    "link": "https://openlibrary.org/isbn/9780141439846"
+  },
+  {
+    "id": "b9780765326355",
+    "type": "book",
+    "title": "The Way of Kings",
+    "artist": "Brandon Sanderson",
+    "color": "#597489",
+    "image": "/covers/b9780765326355.jpg",
+    "link": "https://openlibrary.org/isbn/9780765326355"
+  },
+  {
+    "id": "b9780316015844",
+    "type": "book",
+    "title": "Twilight",
+    "artist": "Stephenie Meyer",
+    "color": "#302635",
+    "image": "/covers/b9780316015844.jpg",
+    "link": "https://openlibrary.org/isbn/9780316015844"
+  },
+  {
+    "id": "b9780307278449",
+    "type": "book",
+    "title": "The Bluest Eye",
+    "artist": "Toni Morrison",
+    "color": "#b1a58a",
+    "image": "/covers/b9780307278449.jpg",
+    "link": "https://openlibrary.org/isbn/9780307278449"
   }
 ]

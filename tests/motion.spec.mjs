@@ -4,6 +4,7 @@ test("rapid record changes settle with the right disc and cover", async ({
   page,
 }) => {
   await page.goto("/");
+  await page.click("#swap");
   await page.locator('.spine[aria-label^="Santa Tell Me"]').click();
   await page.locator("#next").click();
   await page.locator("#next").click();
@@ -26,15 +27,13 @@ test("rapid record changes settle with the right disc and cover", async ({
     )
     .toBe(true);
   await page.locator("#play").click();
+  await page.click("#spin");
   await expect(page.locator("#arm")).toHaveCSS("opacity", "1");
   await page.locator("#play").click();
   await expect(page.locator("#arm")).toHaveCSS("opacity", "0");
 });
 
-test("local audio persists and the player handles browser codec support", async ({
-  page,
-  browserName,
-}) => {
+function silentAudio() {
   // Two seconds of silent mono PCM.
   const wav = Buffer.alloc(32044);
   wav.write("RIFF");
@@ -49,6 +48,51 @@ test("local audio persists and the player handles browser codec support", async 
   wav.writeUInt16LE(16, 34);
   wav.write("data", 36);
   wav.writeUInt32LE(32000, 40);
+  return wav;
+}
+
+test("choosing local audio from Play starts playback and saves the choice", async ({
+  page,
+  browserName,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.click(".tile.focus");
+  await page.click("#play");
+  await page.setInputFiles("#playFile", {
+    name: "local.wav",
+    mimeType: "audio/wav",
+    buffer: silentAudio(),
+  });
+  if (browserName === "webkit" && process.platform === "win32") {
+    await expect
+      .poll(async () =>
+        page.evaluate(
+          () =>
+            document.querySelector("audio").currentTime > 0 ||
+            document
+              .querySelector("output")
+              .textContent.includes("could not play"),
+        ),
+      )
+      .toBe(true);
+  } else {
+    await expect
+      .poll(() => page.locator("audio").evaluate((a) => a.currentTime))
+      .toBeGreaterThan(0);
+    await expect(page.locator("#play")).toHaveAttribute("title", "Pause");
+  }
+  await page.reload();
+  await page.click(".tile.focus");
+  await page.click("#edit");
+  await expect(page.locator("#filename")).toHaveText("local.wav");
+});
+
+test("local audio persists and the player handles browser codec support", async ({
+  page,
+  browserName,
+}) => {
+  const wav = silentAudio();
   await page.goto("/");
   await page.click("#add");
   await page.fill("#title", "Test audio");
@@ -60,6 +104,7 @@ test("local audio persists and the player handles browser codec support", async 
   await page.click("#save");
   await expect(page.locator("h1")).toHaveText("Test audio");
   await page.reload();
+  await page.click("#swap");
   await page.locator('.spine[aria-label^="Test audio"]').click();
   await page.click("#edit");
   await expect(page.locator("#filename")).toHaveText("test.wav");
@@ -105,6 +150,7 @@ test("touch swiping the wall and shelf keeps the room state", async ({
     const area = page.locator(selector);
     const { x, y, width, height } = await area.boundingBox();
     const before = await area.evaluate((e) => e.scrollLeft);
+    const centered = await page.locator(".tile.focus").getAttribute("data-id");
     for (let i = 0; i <= 10; i++) {
       const pt = {
         x: Math.round(x + width * (0.8 - i * 0.05)),
@@ -119,9 +165,15 @@ test("touch swiping the wall and shelf keeps the room state", async ({
       type: "touchEnd",
       touchPoints: [],
     });
-    await expect
-      .poll(() => area.evaluate((e) => e.scrollLeft))
-      .toBeGreaterThan(before + 20);
+    if (selector === "#gallery")
+      await expect(page.locator(".tile.focus")).not.toHaveAttribute(
+        "data-id",
+        centered,
+      );
+    else
+      await expect
+        .poll(() => area.evaluate((e) => e.scrollLeft))
+        .toBeGreaterThan(before + 20);
   }
   await expect(page.locator("#background")).toHaveAttribute(
     "aria-pressed",

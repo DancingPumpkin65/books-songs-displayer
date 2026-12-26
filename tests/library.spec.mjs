@@ -13,15 +13,24 @@ test("browse a record, spin, switch to a book and return", async ({
   await press(".tile.focus");
   await expect(page.locator("h1")).toHaveText(/stupid song/i);
   await press("#play");
+  await expect(page.locator("#youtube")).toHaveAttribute(
+    "href",
+    /Olivia%20Rodrigo%20stupid%20song/i,
+  );
+  await press("#spin");
   await expect(page.locator("#play")).toHaveAttribute("title", "Pause");
   await press("#play");
   await press("#next");
   await expect(page.locator("h1")).not.toHaveText(/stupid song/i);
   await press("#prev");
-  await press('.spine[aria-label^="Dune"]');
+  await press('.spine[aria-label="Dune — Frank Herbert"]');
   await expect(page.locator("#disc")).toBeHidden();
   await expect(page.locator("h1")).toHaveText("Dune");
   await press("#wall");
+  await expect(page.locator(".tile.focus")).toHaveAccessibleName(
+    /stupid song/i,
+  );
+  await press("#swap");
   await expect(page.locator(".tile.focus")).toHaveAccessibleName(/Dune/);
   await expect(page.locator("#background")).toHaveAttribute(
     "aria-pressed",
@@ -93,6 +102,7 @@ for (const kind of ["book", "song"]) {
     await page.click("#remove");
     await expect(page.locator("dialog")).toBeHidden();
     await expect(page.locator('.spine[aria-label*="Someone"]')).toHaveCount(0);
+    await expect(page.locator('.tile[aria-label*="Someone"]')).toHaveCount(0);
   });
 }
 test("no overflow and no collisions", async ({ page }) => {

@@ -1,3 +1,6 @@
+import { get, set, del } from "idb-keyval";
+import { matchFiles } from "./storage.js";
+
 const $ = (s) => document.querySelector(s);
 const dialog = $("dialog");
 const type = $("select"),
@@ -45,9 +48,25 @@ async function catalog(kind, q, signal) {
     link: s.trackViewUrl,
   }));
 }
-export function setupEditor({ items, img, save, select }) {
+async function photo(file, size) {
+  const bitmap = await createImageBitmap(file);
+  try {
+    const canvas = document.createElement("canvas");
+    const scale = Math.min(1, size / Math.max(bitmap.width, bitmap.height));
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    canvas
+      .getContext("2d")
+      .drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL("image/jpeg", 0.9);
+  } finally {
+    bitmap.close();
+  }
+}
+export function setupEditor({ items, img, save, select, play, spin }) {
   let draft, editing, controller;
   function show(manage) {
+    $("#listen").hidden = true;
     $("form").hidden = manage;
     $("#manage").hidden = !manage;
     message("");
@@ -70,13 +89,13 @@ export function setupEditor({ items, img, save, select }) {
     controller?.abort();
     results.replaceChildren();
   }
-  function open(item, warning = "") {
+  function open(item, warning = "", kind = "song") {
     cancel();
     $("#save").disabled = false;
     editing = !!item;
     draft = item
       ? { ...item }
-      : { id: crypto.randomUUID(), type: "song", color: "#775971" };
+      : { id: crypto.randomUUID(), type: kind, color: "#775971" };
     $("form").reset();
     $("h2").textContent = item ? "Edit " + item.type : "Add to library";
     $("#remove").hidden = !item;
@@ -116,10 +135,82 @@ export function setupEditor({ items, img, save, select }) {
     ($("#library span").textContent = localStorage.displayName =
       name.value.trim() || "Lilian");
   name.oninput();
+  function avatar(src) {
+    for (const el of document.querySelectorAll("#library img,#profile img"))
+      el.src = src || "/covers/0.jpg";
+    $("#resetAvatar").hidden = !src;
+    $("#library").classList.toggle("custom", !!src);
+  }
+  get("avatar").then(avatar);
+  $("#avatar").onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const data = await photo(file, 320);
+      await set("avatar", data);
+      avatar(data);
+      message("");
+    } catch {
+      message("Could not save this photo. Choose a smaller image.");
+    }
+    e.target.value = "";
+  };
+  $("#resetAvatar").onclick = async () => {
+    await del("avatar");
+    avatar(null);
+  };
+  function clearMatches() {
+    $("#matches").hidden = true;
+    $("#matches div").replaceChildren();
+    $("#confirmMatches").onclick = null;
+    $("#audioFiles").value = "";
+  }
+  $("#audioFiles").onchange = (e) => {
+    const files = Array.from(e.target.files);
+    const matches = matchFiles(items, files);
+    clearMatches();
+    $("#matches").hidden = false;
+    $("#matches p").textContent = matches.length
+      ? "Choose the files to save in this browser. " +
+        matches.length +
+        " of " +
+        files.length +
+        " matched."
+      : "No matches. Use a song title or “Artist - Title” as the filename. Songs with audio are skipped.";
+    $("#confirmMatches").hidden = !matches.length;
+    matches.forEach(({ item, file }) => {
+      const label = document.createElement("label");
+      const check = document.createElement("input");
+      check.type = "checkbox";
+      check.checked = true;
+      label.append(check, file.name + " → " + item.title);
+      $("#matches div").append(label);
+    });
+    $("#confirmMatches").onclick = async () => {
+      const choices = matches.filter(
+        (_, i) => $("#matches div").children[i].firstChild.checked,
+      );
+      if (!choices.length) return clearMatches();
+      const next = items.map((item) => {
+        const match = choices.find((x) => x.item === item);
+        return match ? { ...item, audio: match.file } : item;
+      });
+      $("#confirmMatches").disabled = true;
+      try {
+        await commit(next, choices[0].item.id);
+      } finally {
+        $("#confirmMatches").disabled = false;
+      }
+    };
+  };
   $("#filter").oninput = filter;
   $("#new").onclick = () => open();
   $("#close").onclick = () => dialog.close();
-  dialog.onclose = cancel;
+  dialog.onclose = () => {
+    cancel();
+    clearMatches();
+    $("#playFile").value = "";
+  };
   dialog.onclick = (e) => {
     if (e.target !== dialog) return;
     const r = dialog.getBoundingClientRect();
@@ -186,16 +277,7 @@ export function setupEditor({ items, img, save, select }) {
     const target = draft;
     $("#save").disabled = true;
     try {
-      const bitmap = await createImageBitmap(file);
-      const canvas = document.createElement("canvas");
-      const scale = Math.min(1, 1000 / Math.max(bitmap.width, bitmap.height));
-      canvas.width = Math.round(bitmap.width * scale);
-      canvas.height = Math.round(bitmap.height * scale);
-      canvas
-        .getContext("2d")
-        .drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-      bitmap.close();
-      target.custom = canvas.toDataURL("image/jpeg", 0.9);
+      target.custom = await photo(file, 1000);
       message("");
       preview();
     } catch {
@@ -216,18 +298,9 @@ export function setupEditor({ items, img, save, select }) {
   async function commit(next, id) {
     try {
       $("#save").disabled = true;
-      for (const entry of next) {
-        if (entry.audio instanceof Blob) {
-          const file = entry.audio;
-          entry.audio = {
-            name: file.name,
-            type: file.type,
-            data: await file.arrayBuffer(),
-          };
-        }
-      }
       await save(next, id);
       dialog.close();
+      return true;
     } catch {
       message("Could not save. Check available browser storage.");
     } finally {
@@ -256,6 +329,32 @@ export function setupEditor({ items, img, save, select }) {
   };
   return {
     open,
+    listen(item) {
+      $("h2").textContent = "Play song";
+      show(false);
+      $("form").hidden = true;
+      $("#listen").hidden = false;
+      $("#songCard").replaceChildren(
+        img(item),
+        item.title + " — " + item.artist,
+      );
+      $("#youtube").href =
+        "https://music.youtube.com/search?q=" +
+        encodeURIComponent(item.artist + " " + item.title);
+      $("#spin").onclick = () => {
+        dialog.close();
+        spin();
+      };
+      $("#playFile").onchange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const next = items.map((x) =>
+          x === item ? { ...item, audio: file } : x,
+        );
+        if (await commit(next, item.id)) play();
+      };
+      $("#youtube").focus();
+    },
     manage() {
       $("h2").textContent = "Library";
       $("#filter").value = "";
