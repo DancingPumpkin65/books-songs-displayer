@@ -19,6 +19,11 @@
   "private": true,
   "devDependencies": {
     "@playwright/test": "^1.66.1",
+    "prettier": "^3.10.3",
     "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "idb-keyval": "^6.3.0",
+    "lucide": "^1.96.0"
   }
 }

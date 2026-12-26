@@ -1,0 +1,394 @@
+[
+  {
+    "id": "s0",
+    "type": "song",
+    "title": "Easy On Me",
+    "artist": "Adele",
+    "album": "Easy On Me",
+    "image": "/covers/0.jpg",
+    "link": "https://www.deezer.com/track/1522223672"
+  },
+  {
+    "id": "s1",
+    "type": "song",
+    "title": "Diamonds",
+    "artist": "Rihanna",
+    "album": "Unapologetic (Deluxe)",
+    "image": "/covers/1.jpg",
+    "link": "https://www.deezer.com/track/62376284"
+  },
+  {
+    "id": "s2",
+    "type": "song",
+    "title": "Golden",
+    "artist": "HUNTR/X",
+    "album": "KPop Demon Hunters (Soundtrack from the Netflix Film)",
+    "image": "/covers/2.jpg",
+    "link": "https://www.deezer.com/track/3412534581"
+  },
+  {
+    "id": "s3",
+    "type": "song",
+    "title": "back to friends",
+    "artist": "sombr",
+    "album": "back to friends",
+    "image": "/covers/3.jpg",
+    "link": "https://www.deezer.com/track/3151351511"
+  },
+  {
+    "id": "s4",
+    "type": "song",
+    "title": "The Fate of Ophelia",
+    "artist": "Taylor Swift",
+    "album": "The Life of a Showgirl",
+    "image": "/covers/4.jpg",
+    "link": "https://www.deezer.com/track/3579685431"
+  },
+  {
+    "id": "s5",
+    "type": "song",
+    "title": "stupid song",
+    "artist": "Olivia Rodrigo",
+    "album": "you seem pretty sad for a girl so in love",
+    "image": "/covers/5.jpg",
+    "link": "https://www.deezer.com/track/4078104881"
+  },
+  {
+    "id": "s6",
+    "type": "song",
+    "title": "Midnight Sun",
+    "artist": "Zara Larsson",
+    "album": "Midnight Sun",
+    "image": "/covers/6.jpg",
+    "link": "https://www.deezer.com/track/3401554271"
+  },
+  {
+    "id": "s7",
+    "type": "song",
+    "title": "undressed",
+    "artist": "sombr",
+    "album": "undressed",
+    "image": "/covers/7.jpg",
+    "link": "https://www.deezer.com/track/3278008371"
+  },
+  {
+    "id": "s8",
+    "type": "song",
+    "title": "JUMP",
+    "artist": "BLACKPINK",
+    "album": "JUMP",
+    "image": "/covers/8.jpg",
+    "link": "https://www.deezer.com/track/3454677991"
+  },
+  {
+    "id": "s9",
+    "type": "song",
+    "title": "Blinding Lights",
+    "artist": "The Weeknd",
+    "album": "After Hours",
+    "image": "/covers/9.jpg",
+    "link": "https://www.deezer.com/track/908604612"
+  },
+  {
+    "id": "s10",
+    "type": "song",
+    "title": "Midnight Rain",
+    "artist": "Taylor Swift",
+    "album": "Midnights (The Til Dawn Edition)",
+    "image": "/covers/10.jpg",
+    "link": "https://www.deezer.com/track/2300267775"
+  },
+  {
+    "id": "s11",
+    "type": "song",
+    "title": "ocean eyes",
+    "artist": "Billie Eilish",
+    "album": "Ocean Eyes",
+    "image": "/covers/11.jpg",
+    "link": "https://www.deezer.com/track/136337268"
+  },
+  {
+    "id": "s12",
+    "type": "song",
+    "title": "Sweater Weather",
+    "artist": "The Neighbourhood",
+    "album": "I Love You.",
+    "image": "/covers/12.jpg",
+    "link": "https://www.deezer.com/track/66506871"
+  },
+  {
+    "id": "s13",
+    "type": "song",
+    "title": "Starboy",
+    "artist": "The Weeknd",
+    "album": "Starboy (Deluxe)",
+    "image": "/covers/13.jpg",
+    "link": "https://www.deezer.com/track/2189318417"
+  },
+  {
+    "id": "s14",
+    "type": "song",
+    "title": "WILDFLOWER",
+    "artist": "Billie Eilish",
+    "album": "HIT ME HARD AND SOFT",
+    "image": "/covers/14.jpg",
+    "link": "https://www.deezer.com/track/2801558062"
+  },
+  {
+    "id": "s15",
+    "type": "song",
+    "title": "Good Luck, Babe!",
+    "artist": "Chappell Roan",
+    "album": "Good Luck, Babe!",
+    "image": "/covers/15.jpg",
+    "link": "https://www.deezer.com/track/2728070371"
+  },
+  {
+    "id": "s16",
+    "type": "song",
+    "title": "Sunflower",
+    "artist": "Post Malone",
+    "album": "Spider-Man: Into the Spider-Verse (Soundtrack From & Inspired by the Motion Picture)",
+    "image": "/covers/16.jpg",
+    "link": "https://www.deezer.com/track/602456552"
+  },
+  {
+    "id": "s17",
+    "type": "song",
+    "title": "As It Was",
+    "artist": "Harry Styles",
+    "album": "As It Was",
+    "image": "/covers/17.jpg",
+    "link": "https://www.deezer.com/track/1703487577"
+  },
+  {
+    "id": "s18",
+    "type": "song",
+    "title": "Yellow",
+    "artist": "Coldplay",
+    "album": "Parachutes",
+    "image": "/covers/18.jpg",
+    "link": "https://www.deezer.com/track/3128096"
+  },
+  {
+    "id": "s19",
+    "type": "song",
+    "title": "Snooze",
+    "artist": "SZA",
+    "album": "SOS",
+    "image": "/covers/19.jpg",
+    "link": "https://www.deezer.com/track/2055292087"
+  },
+  {
+    "id": "s20",
+    "type": "song",
+    "title": "Ordinary",
+    "artist": "Alex Warren",
+    "album": "Ordinary",
+    "image": "/covers/20.jpg",
+    "link": "https://www.deezer.com/track/3210709941"
+  },
+  {
+    "id": "s21",
+    "type": "song",
+    "title": "Beautiful Things",
+    "artist": "Benson Boone",
+    "album": "Beautiful Things (Alternate Versions)",
+    "image": "/covers/21.jpg",
+    "link": "https://www.deezer.com/track/2674548842"
+  },
+  {
+    "id": "s22",
+    "type": "song",
+    "title": "Lover",
+    "artist": "Taylor Swift",
+    "album": "Lover",
+    "image": "/covers/22.jpg",
+    "link": "https://www.deezer.com/track/737967302"
+  },
+  {
+    "id": "s23",
+    "type": "song",
+    "title": "Pink + White",
+    "artist": "Frank Ocean",
+    "album": "Blonde",
+    "image": "/covers/23.jpg",
+    "link": "https://www.deezer.com/track/717273862"
+  },
+  {
+    "id": "s24",
+    "type": "song",
+    "title": "drivers license",
+    "artist": "Olivia Rodrigo",
+    "album": "SOUR",
+    "image": "/covers/24.jpg",
+    "link": "https://www.deezer.com/track/1378342592"
+  },
+  {
+    "id": "s25",
+    "type": "song",
+    "title": "traitor",
+    "artist": "Olivia Rodrigo",
+    "album": "SOUR",
+    "image": "/covers/25.jpg",
+    "link": "https://www.deezer.com/track/1378342582"
+  },
+  {
+    "id": "s26",
+    "type": "song",
+    "title": "cardigan",
+    "artist": "Taylor Swift",
+    "album": "folklore",
+    "image": "/covers/26.jpg",
+    "link": "https://www.deezer.com/track/1031382712"
+  },
+  {
+    "id": "s27",
+    "type": "song",
+    "title": "Die On This Hill",
+    "artist": "SIENNA SPIRO",
+    "album": "Die On This Hill",
+    "image": "/covers/27.jpg",
+    "link": "https://www.deezer.com/track/3584616411"
+  },
+  {
+    "id": "s28",
+    "type": "book",
+    "title": "Dune",
+    "artist": "Frank Herbert",
+    "image": "/covers/28.jpg",
+    "link": "https://openlibrary.org/isbn/9780441172719"
+  },
+  {
+    "id": "s29",
+    "type": "song",
+    "title": "Risk It All",
+    "artist": "Bruno Mars",
+    "album": "The Romantic",
+    "image": "/covers/29.jpg",
+    "link": "https://www.deezer.com/track/3867905081"
+  },
+  {
+    "id": "s30",
+    "type": "song",
+    "title": "Opalite",
+    "artist": "Taylor Swift",
+    "album": "The Life of a Showgirl",
+    "image": "/covers/30.jpg",
+    "link": "https://www.deezer.com/track/3579685451"
+  },
+  {
+    "id": "s31",
+    "type": "book",
+    "title": "The Great Gatsby",
+    "artist": "F. Scott Fitzgerald",
+    "image": "/covers/31.jpg",
+    "link": "https://openlibrary.org/isbn/9780743273565"
+  },
+  {
+    "id": "s32",
+    "type": "book",
+    "title": "The Hobbit",
+    "artist": "J.R.R. Tolkien",
+    "image": "/covers/32.jpg",
+    "link": "https://openlibrary.org/isbn/9780547928227"
+  },
+  {
+    "id": "s33",
+    "type": "song",
+    "title": "WHERE IS MY HUSBAND!",
+    "artist": "Raye",
+    "album": "WHERE IS MY HUSBAND!",
+    "image": "/covers/33.jpg",
+    "link": "https://www.deezer.com/track/3548216281"
+  },
+  {
+    "id": "s34",
+    "type": "song",
+    "title": "Motion Sickness",
+    "artist": "Phoebe Bridgers",
+    "album": "Stranger in the Alps",
+    "image": "/covers/34.jpg",
+    "link": "https://www.deezer.com/track/397301582"
+  },
+  {
+    "id": "s35",
+    "type": "song",
+    "title": "The Cure",
+    "artist": "Lady Gaga",
+    "album": "The Cure",
+    "image": "/covers/35.jpg",
+    "link": "https://www.deezer.com/track/350720621"
+  },
+  {
+    "id": "s36",
+    "type": "song",
+    "title": "American Girls",
+    "artist": "Harry Styles",
+    "album": "Kiss All The Time. Disco, Occasionally.",
+    "image": "/covers/36.jpg",
+    "link": "https://www.deezer.com/track/3881984641"
+  },
+  {
+    "id": "s37",
+    "type": "book",
+    "title": "1984",
+    "artist": "George Orwell",
+    "image": "/covers/37.jpg",
+    "link": "https://openlibrary.org/isbn/9780451524935"
+  },
+  {
+    "id": "s38",
+    "type": "song",
+    "title": "Last Christmas",
+    "artist": "Wham!",
+    "album": "LAST CHRISTMAS",
+    "image": "/covers/38.jpg",
+    "link": "https://www.deezer.com/track/1036586"
+  },
+  {
+    "id": "s39",
+    "type": "song",
+    "title": "It's Beginning to Look a Lot like Christmas",
+    "artist": "Michael Bublé",
+    "album": "Christmas (Deluxe 10th Anniversary Edition)",
+    "image": "/covers/39.jpg",
+    "link": "https://www.deezer.com/track/3498124201"
+  },
+  {
+    "id": "s40",
+    "type": "song",
+    "title": "Santa Tell Me",
+    "artist": "Ariana Grande",
+    "album": "Santa Tell Me",
+    "image": "/covers/40.jpg",
+    "link": "https://www.deezer.com/track/90728983"
+  },
+  {
+    "id": "s41",
+    "type": "song",
+    "title": "Rockin' Around The Christmas Tree",
+    "artist": "Brenda Lee",
+    "album": "Merry Christmas From Brenda Lee",
+    "image": "/covers/41.jpg",
+    "link": "https://www.deezer.com/track/593706102"
+  },
+  {
+    "id": "s42",
+    "type": "song",
+    "title": "The Christmas Song",
+    "artist": "Nat King Cole",
+    "album": "The Christmas Song",
+    "image": "/covers/42.jpg",
+    "link": "https://www.deezer.com/track/555637642"
+  },
+  {
+    "id": "s43",
+    "type": "song",
+    "title": "Jingle Bell Rock",
+    "artist": "Bobby Helms",
+    "album": "Jingle Bells",
+    "image": "/covers/43.jpg",
+    "link": "https://www.deezer.com/track/7810995"
+  }
+]

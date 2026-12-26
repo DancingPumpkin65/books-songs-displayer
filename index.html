@@ -1,13 +1,153 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Books &amp; Songs</title>
-    <link rel="stylesheet" href="/style.css">
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Books & Songs</title>
+    <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <button id="background" aria-label="Black background" aria-pressed="false"></button>
+    <button
+      id="background"
+      aria-label="Black background"
+      aria-pressed="false"
+    ></button>
+    <main>
+      <header>
+        <button id="library" title="Manage library">
+          <img src="/covers/0.jpg" alt="" /><span>Lilian</span>
+        </button>
+        <nav>
+          <button id="wall">Wall</button><button id="shelf">Shelf</button>
+        </nav>
+        <div class="tools">
+          <div class="weather" title="Decorative weather from the reference">
+            <i data-lucide="cloud-sun"></i>
+            <div>64°F<small>Lightly cloudy</small></div>
+          </div>
+          <time></time>
+          <button
+            id="add"
+            title="Add song or book"
+            aria-label="Add song or book"
+          >
+            <i data-lucide="plus"></i>
+          </button>
+        </div>
+      </header>
+      <section id="gallery" aria-label="Cover wall">
+        <div id="track"></div>
+      </section>
+      <section id="detail" hidden aria-label="On display">
+        <div id="info">
+          <small id="artist"></small>
+          <h1></h1>
+          <small id="album"></small>
+        </div>
+        <div id="art">
+          <div id="disc"><b></b></div>
+          <div id="arm"></div>
+          <button id="cover" title="Edit cover"></button>
+        </div>
+        <div id="player">
+          <button id="edit" title="Edit item">
+            <i data-lucide="pencil"></i>
+          </button>
+          <div id="caption"></div>
+          <a
+            id="link"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Open in catalog"
+            ><i data-lucide="arrow-up-right"></i
+          ></a>
+          <button id="prev" title="Previous">
+            <i data-lucide="skip-back"></i>
+          </button>
+          <button id="play" title="Play"><i data-lucide="play"></i></button>
+          <button id="next" title="Next">
+            <i data-lucide="skip-forward"></i>
+          </button>
+          <progress value="0" max="1"></progress>
+        </div>
+      </section>
+      <section id="rack" aria-label="Collection">
+        <div id="spines"></div>
+      </section>
+      <div id="tip" hidden></div>
+      <button id="empty" hidden>Add your first song or book</button>
+    </main>
+    <dialog>
+      <header>
+        <h2></h2>
+        <button id="close" aria-label="Close"><i data-lucide="x"></i></button>
+      </header>
+      <section id="manage" hidden>
+        <button id="new">Add song or book</button>
+        <label>Display name<input id="name" maxlength="22" /></label>
+        <input
+          id="filter"
+          type="search"
+          placeholder="Filter library"
+          aria-label="Filter library"
+        />
+        <div id="items"></div>
+      </section>
+      <form hidden>
+        <div id="find">
+          <select aria-label="Type">
+            <option value="song">Song</option>
+            <option value="book">Book</option>
+          </select>
+          <input
+            type="search"
+            id="query"
+            placeholder="Search by title or artist"
+            aria-label="Search catalog"
+          />
+          <button type="button" id="search" aria-label="Search">
+            <i data-lucide="search"></i>
+          </button>
+        </div>
+        <div id="results" aria-live="polite"></div>
+        <div id="fields">
+          <div>
+            <div id="preview"></div>
+            <label class="upload"
+              >Upload cover<input
+                type="file"
+                id="upload"
+                accept="image/*" /></label
+            ><button id="restore" type="button">Use default</button>
+          </div>
+          <div>
+            <label>Title<input id="title" maxlength="150" required /></label>
+            <label
+              ><span id="by">Artist</span><input id="creator" maxlength="120"
+            /></label>
+            <label class="color"
+              >Spine color<input type="color" id="color"
+            /></label>
+          </div>
+        </div>
+        <div id="sound">
+          <label class="upload"
+            >Attach audio<input id="file" type="file" accept="audio/*" /></label
+          ><span id="filename"></span
+          ><button type="button" id="detach">Remove audio</button>
+        </div>
+        <p>Saved in this browser on this device.</p>
+        <footer>
+          <button id="remove" type="button">Remove</button
+          ><button id="save">Save</button>
+        </footer>
+      </form>
+      <output role="alert"></output>
+    </dialog>
+    <audio></audio>
     <script type="module" src="/main.js"></script>
   </body>
 </html>
