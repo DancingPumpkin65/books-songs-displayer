@@ -13,9 +13,34 @@ test("the rows swap, use separate media and remember their placement", async ({
   await page.click("#swap");
   await expect(page.locator(".spine.song")).toHaveCount(40);
   await expect(page.locator(".tile.book")).toHaveCount(42);
-  expect(
-    (await page.locator(".spine.song").first().boundingBox()).width,
-  ).toBeLessThan(bookWidth);
+  const edge = await page.locator(".sleeve-edge").first().boundingBox();
+  expect(edge.width).toBeLessThan(bookWidth * 0.35);
+  expect(edge.width).toBeLessThan(edge.height * 0.055);
+  await expect(page.locator(".sleeve-face img")).toHaveCount(40);
+  const geometry = await page
+    .locator("#spines .spine.song")
+    .evaluateAll((nodes) =>
+      nodes
+        .map((el) => {
+          const slot = el.getBoundingClientRect();
+          const face = el.querySelector(".sleeve-face").getBoundingClientRect();
+          const edge = el.querySelector(".sleeve-edge").getBoundingClientRect();
+          return {
+            x: slot.x + slot.width / 2,
+            width: face.width,
+            height: edge.height,
+            back: face.x,
+            front: edge.x,
+          };
+        })
+        .filter((r) => r.x > innerWidth * 0.08 && r.x < innerWidth * 0.92),
+    );
+  expect(geometry[0].back).toBeGreaterThan(geometry[0].front);
+  expect(geometry.at(-1).back).toBeLessThan(geometry.at(-1).front);
+  for (const sleeve of [geometry[0], geometry.at(-1)]) {
+    expect(sleeve.width).toBeGreaterThan(sleeve.height * 0.19);
+    expect(sleeve.width).toBeLessThan(sleeve.height * 0.4);
+  }
   await page.reload();
   await expect(page.locator("#swap")).toHaveAttribute("aria-pressed", "true");
   await page.click(".tile.focus");
@@ -118,42 +143,6 @@ test("profile name and picture stay local and the name appears in the book", asy
   );
 });
 
-test("matching local files needs confirmation and leaves existing audio intact", async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  await page.click("#library");
-  const file = (name) => ({
-    name,
-    mimeType: "audio/wav",
-    buffer: Buffer.alloc(48),
-  });
-  await page.setInputFiles("#audioFiles", [
-    file("01 Olivia Rodrigo - stupid song.wav"),
-    file("02 - Diamonds.wav"),
-    file("02 - A different song.wav"),
-  ]);
-  await expect(page.locator("#matches input")).toHaveCount(2);
-  await page.locator("#matches input").nth(1).uncheck();
-  await page.click("#confirmMatches");
-  await expect(page.locator("h1")).toHaveText("stupid song");
-  await page.reload();
-  await page.click("#library");
-  await page.setInputFiles("#audioFiles", [
-    file("stupid song.wav"),
-    file("Diamonds.wav"),
-  ]);
-  await expect(page.locator("#matches input")).toHaveCount(1);
-  await expect(page.locator("#matches label")).toHaveText(/Diamonds/);
-  await page.fill("#filter", "stupid song");
-  await page.click("#items button:first-child");
-  await page.click("#cover");
-  await expect(page.locator("#filename")).toHaveText(
-    "01 Olivia Rodrigo - stupid song.wav",
-  );
-});
-
 test("covers stay visible during the exchange and interrupted swaps clean up", async ({
   page,
 }) => {
@@ -189,4 +178,48 @@ test("covers stay visible during the exchange and interrupted swaps clean up", a
   await expect(page.locator("#track .tile.song")).toHaveCount(40);
   await expect(page.locator(".exchange")).toHaveCount(0);
   await expect(page.locator("#spines .spine.book")).toHaveCount(42);
+});
+
+test("sleeve artwork and labels share the same tap target on either side of the shelf", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.click("#swap");
+  await expect(page.locator(".spine.song")).toHaveCount(40);
+  for (const fraction of [0, 0.39, 1]) {
+    const hits = await page
+      .locator("#rack")
+      .evaluate(async (rack, percentage) => {
+        rack.scrollLeft = percentage * (rack.scrollWidth - rack.clientWidth);
+        await new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        );
+        const viewport = rack.getBoundingClientRect();
+        const visible = Array.from(rack.querySelectorAll(".spine.song")).filter(
+          (n) => {
+            const box = n.getBoundingClientRect();
+            return box.x > viewport.x && box.right < viewport.right;
+          },
+        );
+        return visible.flatMap((n) => {
+          const edge = n.querySelector(".sleeve-edge").getBoundingClientRect();
+          const face = n.querySelector(".sleeve-face").getBoundingClientRect();
+          const side = n.classList.contains("from-right") ? -1 : 1;
+          return [0, 0.4, 0.76].map((f) => {
+            const x =
+              edge.x +
+              edge.width / 2 +
+              side * f * Math.min(n.offsetWidth - edge.width, face.width);
+            return (
+              document
+                .elementFromPoint(x, edge.y + edge.height / 2)
+                ?.closest("button") === n
+            );
+          });
+        });
+      }, fraction);
+    expect(hits.length).toBeGreaterThan(8);
+    expect(hits.every(Boolean)).toBe(true);
+  }
 });

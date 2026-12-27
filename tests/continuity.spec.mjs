@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("older saved collection keeps its audio, book, custom image and empty states", async ({
+test("older saved collection keeps its book, custom image and empty states", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -27,6 +27,14 @@ test("older saved collection keeps its audio, book, custom image and empty state
                   data: new ArrayBuffer(44),
                   name: "my-audio.wav",
                 },
+              },
+              {
+                id: "disk-1",
+                localId: "1",
+                type: "song",
+                title: "From the old Music folder",
+                artist: "",
+                color: "#226633",
               },
               {
                 id: "b1",
@@ -56,7 +64,7 @@ test("older saved collection keeps its audio, book, custom image and empty state
   );
   await page.click(".tile");
   await page.click("#cover");
-  await expect(page.locator("#filename")).toHaveText("my-audio.wav");
+  await expect(page.locator("#title")).toHaveValue("First record");
   await page.click("#remove");
   await page.click("#remove");
   await page.click("#wall");

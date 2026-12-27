@@ -341,28 +341,143 @@ time small {
   flex: none;
 }
 
+@property --turn {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: false;
+}
 .spine.song {
-  --spine: clamp(13px, 1.34vw, 3.5vh);
-  height: calc(var(--height) * 0.82);
-  font-size: clamp(6px, calc(var(--spine) * 0.4), 11px);
-  border-radius: 1px;
+  --edge: clamp(4px, calc(var(--height) * 0.029), 12px);
+  --slot: max(24px, calc(var(--height) * 0.166));
+  position: relative;
+  width: var(--slot);
+  height: var(--height);
+  flex: none;
+  z-index: var(--depth);
+  box-shadow: none;
+  border: none;
+  background: none;
+  transform: none;
+  writing-mode: horizontal-tb;
+  padding: 0;
+  overflow: visible;
+}
+.spine.song:before {
+  content: none;
+}
+/* The visible face runs inward from its printed edge. Give that whole
+   interval to the sleeve so a tap never selects the next album. */
+#rack .spine.song {
+  pointer-events: none;
+}
+#rack .spine.song:after {
+  content: "";
+  position: absolute;
+  pointer-events: auto;
+  top: 0;
+  height: 100%;
+  left: calc(50% - var(--edge) / 2);
+  width: clamp(50%, calc(var(--to-center) + var(--edge) / 2), 100%);
+}
+#rack .spine.song.from-right:after {
+  left: auto;
+  right: calc(50% - var(--edge) / 2);
+}
+.sleeve-face,
+.sleeve-edge {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  pointer-events: none;
+}
+.sleeve-face {
+  width: var(--height);
+  left: calc(50% + var(--edge) / 2 - 0.5px);
+  transform-origin: left center;
+  transform: scaleX(calc(var(--angle) + var(--turn)));
+  clip-path: polygon(0 0, 100% 24%, 100% 76%, 0 100%);
+  background: var(--color);
+  transition: --turn 0.33s cubic-bezier(0.2, 0.7, 0.2, 1);
+  box-shadow: 0 1px 3px #160f2020;
+}
+.sleeve-face:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #0f04151c,
+    transparent 6%,
+    #1b112029 90%,
+    #1b112032
+  );
+}
+.sleeve-face .placeholder {
+  font-size: calc(var(--height) * 0.085);
+  white-space: normal;
+}
+.from-right .sleeve-face {
+  left: auto;
+  right: calc(50% + var(--edge) / 2 - 0.5px);
+  transform-origin: right center;
+  clip-path: polygon(100% 0, 0 24%, 0 76%, 100% 100%);
+}
+.from-right .sleeve-face:after {
+  transform: scaleX(-1);
+}
+.sleeve-edge {
+  left: calc(50% - var(--edge) / 2);
+  width: var(--edge);
+  display: flex;
+  align-items: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 0.6em 0;
+  gap: 0.48em;
+  font-size: calc(var(--edge) * 0.76);
   background:
-    linear-gradient(
-      90deg,
-      #0004,
-      #fff2 15%,
-      transparent 37%,
-      #15152a27 75%,
-      #eee3 92%,
-      #0002
-    ),
-    var(--color);
+    linear-gradient(to right, #0002, transparent 19%, #fff1 95%), var(--color);
+  box-shadow: 0 0 1px #0006;
 }
-.spine.song span {
-  display: none;
+.sleeve-edge strong,
+.sleeve-edge span {
+  text-transform: none;
+  max-height: 82%;
+  line-height: 1;
 }
-.spine.song strong {
-  max-height: 86%;
+.sleeve-edge span {
+  opacity: 0.94;
+}
+#rack .spine.song:focus-visible {
+  outline: 0;
+}
+#rack .spine.song:focus-visible:after {
+  outline: 2px solid #9572ec;
+  outline-offset: 1px;
+}
+#rack .spine.song.active .sleeve-face {
+  --turn: 0.13;
+}
+@media (hover: hover) {
+  #rack .spine.song:hover .sleeve-face {
+    --turn: 0.21;
+  }
+}
+#rack.records {
+  isolation: isolate;
+}
+
+#rack.records #spines {
+  padding-inline: 1.8vw;
+}
+#rack.records ~ #tip {
+  z-index: 6;
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .spine.song {
+    --slot: 18px;
+    --edge: 3px;
+  }
 }
 .spine.book:before {
   border-radius: 1px;
@@ -422,6 +537,9 @@ time small {
 }
 #cover {
   inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
   box-shadow:
     0 1.8vw 2.9vw -0.95vw #20173191,
     0 0.35vw 0.7vw #0002;
@@ -537,6 +655,9 @@ time small {
 #titlePage,
 #pages b,
 .book #bookplate {
+  height: 100%;
+  width: 100%;
+  min-width: 0;
   position: absolute;
   inset: 0;
   border-radius: 2px 5px 5px 2px;
@@ -646,6 +767,10 @@ time small {
     serif;
   letter-spacing: 0.25em;
   opacity: 0.92;
+}
+.book:not(.opened) #bookplate {
+  visibility: hidden;
+  transition: visibility 0s 0.35s;
 }
 .book #bookplate span {
   max-width: 80%;
@@ -918,7 +1043,6 @@ dialog::backdrop {
 dialog header,
 dialog footer,
 #find,
-#sound,
 .color,
 #items > div {
   display: flex;
@@ -1022,25 +1146,10 @@ dialog input {
 .upload:focus-within {
   outline: 2px solid;
 }
-#restore,
-#detach {
+#restore {
   font-size: 12px;
   width: 100%;
   padding: 0;
-}
-#sound {
-  justify-content: start;
-  flex-wrap: wrap;
-}
-#filename {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 50%;
-  white-space: nowrap;
-  font-size: 12px;
-}
-#detach {
-  width: auto;
 }
 .color input {
   width: 42px;
@@ -1133,7 +1242,7 @@ main:after {
   -webkit-line-clamp: 4;
   overflow: hidden;
 }
-#rack:has(.spine.active) .spine.active {
+#rack .spine.book.active {
   box-shadow: 0 0.5em 1em #25182f52;
 }
 #player {
@@ -1315,63 +1424,6 @@ main:after {
   font-size: 11px;
   max-width: 58px;
 }
-#importAudio {
-  margin-top: 9px;
-  gap: 8px;
-}
-#matches div {
-  max-height: 19vh;
-  overflow: auto;
-}
-#matches label {
-  margin: 0;
-  display: flex;
-  gap: 8px;
-  padding: 0.6em 0;
-  overflow-wrap: anywhere;
-}
-#matches input {
-  height: 16px;
-  width: 16px;
-  margin: 0;
-  flex: none;
-}
-#confirmMatches,
-#listen .upload {
-  background: var(--ink);
-  color: var(--paper);
-  width: 100%;
-  font-size: 14px;
-}
-#songCard {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-#songCard :is(img, .placeholder) {
-  width: 72px;
-  height: 72px;
-  flex: none;
-  border-radius: 5px;
-}
-#listen a,
-#listen label {
-  gap: 0.65em;
-}
-#listen a {
-  padding: 1em 0 0.7em;
-  text-decoration: none;
-}
-#listen a:hover {
-  text-decoration: underline;
-}
-#spin {
-  font-size: 12px;
-  opacity: 0.72;
-  margin: auto;
-}
 #manage #filter {
   margin-top: 14px;
 }
@@ -1390,9 +1442,7 @@ main:after {
   .tools {
     gap: 3px;
   }
-  .spine.song {
-    --spine: 18px;
-  }
+
   .tile {
     box-shadow: 0 6px 12px -5px #24144065;
   }
@@ -1414,9 +1464,6 @@ main:after {
 @media (max-height: 520px) and (orientation: landscape) {
   #detail.book.opened #art {
     left: 55%;
-  }
-  .spine.song {
-    --spine: 12px;
   }
 }
 .exchange {
@@ -1445,5 +1492,449 @@ main:after {
   }
   #detail.book.opened #info h1 {
     font-size: min(3.2vw, 6vh);
+  }
+}
+#waves {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 1.85em;
+  width: 3.15em;
+  margin: 0 0.34em;
+  color: var(--ink);
+}
+#waves i {
+  background: currentColor;
+  height: 100%;
+  width: 5%;
+  border-radius: 4px;
+  transition: transform 65ms linear;
+}
+#detail:not(.playing) #waves {
+  opacity: 0.45;
+}
+#detail.book :is(#waves, #volume, #volumePanel) {
+  display: none;
+}
+#audioStatus {
+  position: absolute;
+  bottom: calc(100% + 0.62em);
+  right: 0;
+  width: 100%;
+  text-align: right;
+  font-size: max(0.9em, 11px);
+  line-height: 1.25;
+}
+#timing {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+#volumePanel {
+  order: -1;
+  flex: 1;
+  height: 2.8em;
+  min-width: 58px;
+  padding: 0 0.5em;
+  margin-right: 0.3em;
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+}
+#volumeLevel {
+  min-width: 0;
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  --track: linear-gradient(90deg, var(--ink) var(--level), #8886 var(--level));
+}
+#volumeLevel::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--track);
+}
+#volumeLevel::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--track);
+}
+#volumeLevel::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+#volumeLevel::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+#volumeLevel:focus-visible {
+  outline: 2px solid #9572ec;
+  border-radius: 4px;
+}
+/* The playback panel stays in the layout, including when browsing other items. */
+#videoField span {
+  opacity: 0.6;
+}
+#seek {
+  position: absolute;
+  bottom: -13px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  height: 18px;
+  opacity: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+  pointer-events: auto;
+}
+#player:has(#seek:focus-visible) progress,
+#player:has(#seek:hover) progress {
+  height: 4px;
+}
+#player:has(#seek:focus-visible) progress {
+  outline: 2px solid #8576bd;
+}
+#player:has(#volumePanel:not([hidden])) :is(#caption, #waves) {
+  display: none !important;
+}
+#player #edit {
+  order: -2;
+}
+#closePlayer svg {
+  width: 1.1em;
+}
+#player #closePlayer {
+  opacity: 0.68;
+}
+#waves i {
+  transform: scaleY(0.12);
+}
+.playing #waves i {
+  animation: wave ease-in-out infinite alternate;
+}
+@keyframes wave {
+  0% {
+    transform: scaleY(0.14);
+  }
+  42% {
+    transform: scaleY(0.83);
+  }
+  64% {
+    transform: scaleY(0.38);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .playing #waves i:nth-child(even) {
+    transform: scaleY(0.55);
+  }
+  .playing #waves i:nth-child(3n) {
+    transform: scaleY(0.82);
+  }
+}
+#detail.loading #waves {
+  opacity: 0.52;
+}
+#detail.loading #play {
+  opacity: 0.66;
+}
+main {
+  --deck-width: clamp(284px, 27vw, 490px);
+  --deck-font: clamp(10px, 1.05vw, 18px);
+  --deck-bottom: 32%;
+}
+#mediaDock {
+  position: absolute;
+  width: var(--deck-width);
+  right: 2.5%;
+  bottom: var(--deck-bottom);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: var(--deck-font);
+  pointer-events: auto;
+  z-index: 7;
+}
+#provider {
+  display: none;
+  background: #0d0c12;
+  box-shadow: 0 10px 26px -10px #110c283d;
+  width: 100%;
+  aspect-ratio: 16/9;
+  min-height: 200px;
+}
+.has-frame #provider {
+  display: block;
+}
+#provider iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+#detail.current:not([hidden]) ~ #mediaDock {
+  bottom: calc(var(--deck-bottom) + 4.8em);
+}
+#detail.current:not([hidden]) ~ #mediaDock #nowBar {
+  display: none;
+}
+#detail:not([hidden]) ~ #mediaDock:not(.has-frame) #nowBar {
+  display: none;
+}
+#nowBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 40px;
+  padding: 0 4px;
+  font-size: 12px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  box-shadow: 0 0.5em 1em -0.4em #17112c30;
+}
+#nowBar button {
+  height: 100%;
+  min-width: 36px;
+}
+#nowBar #nowPlaying {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#nowToggle svg {
+  fill: currentColor;
+}
+main:has(.has-frame) {
+  --size: min(20.5vw, 32vh);
+}
+main:has(.has-frame) #art {
+  left: 43.5%;
+}
+main:has(.has-frame) #detail.book.opened #art {
+  left: 50%;
+}
+main:has(.has-frame) #gallery {
+  width: calc(95% - var(--deck-width));
+  --tile: min(10vw, 18vh);
+}
+main:has(.has-frame) #detail.current #player {
+  bottom: var(--deck-bottom);
+  width: var(--deck-width);
+}
+main:has(.has-frame) #caption {
+  flex: 1;
+  min-width: 0;
+}
+main:has(.has-frame) #detail:not(.current) #player {
+  left: 44%;
+  right: auto;
+  transform: translateX(-50%);
+  bottom: 28%;
+}
+main:has(.has-frame) #detail:not(.current) #art {
+  top: 34%;
+  --size: min(20vw, 27vh);
+}
+main:has(.has-frame) #detail.current #audioStatus {
+  bottom: calc(100% + 1.1em + max(200px, var(--deck-width) * 0.5625));
+}
+@media (min-aspect-ratio: 6/5) and (min-height: 556px) and (max-width: 1040px) {
+  main:has(.has-frame) {
+    --size: min(18vw, 30vh);
+    --deck-width: min(32vw, 305px);
+  }
+  main:has(.has-frame) #art {
+    left: 41%;
+  }
+  main:has(.has-frame) #detail:not(.current) #art {
+    --size: min(17vw, 24vh);
+    left: 42%;
+  }
+  main:has(.has-frame) #detail.book.opened #art {
+    left: 48%;
+  }
+  main:has(.has-frame) #info {
+    width: 26.5%;
+    text-align: left;
+    left: 2.5%;
+  }
+  main:has(.has-frame) #detail:not(.current) #player {
+    left: 45%;
+    width: 29%;
+  }
+}
+@media (max-aspect-ratio: 6/5), (max-width: 830px) and (orientation: portrait) {
+  main {
+    --deck-width: clamp(200px, min(90vw, 48dvh), 492px);
+    --video-top: max(12dvh, 58px);
+    --video-height: max(200px, calc(var(--deck-width) * 0.5625));
+    --deck-bottom: 29dvh;
+  }
+  #mediaDock,
+  #detail.current:not([hidden]) ~ #mediaDock {
+    right: 50%;
+    transform: translateX(50%);
+    top: var(--video-top);
+    bottom: auto;
+    gap: 5px;
+  }
+  #nowBar {
+    height: 34px;
+  }
+  main:has(.has-frame) {
+    --zone-top: calc(var(--video-top) + var(--video-height));
+    --zone-end: calc(100dvh - var(--deck-bottom) - 54px);
+    --zone-center: calc((var(--zone-top) + var(--zone-end)) / 2);
+    --zone-h: calc(var(--zone-end) - var(--zone-top));
+  }
+  main:has(.has-frame) #detail:not(.current) {
+    --zone-top: calc(var(--video-top) + var(--video-height) + 39px);
+    --zone-center: calc((var(--zone-top) + var(--zone-end)) / 2);
+    --zone-h: calc(var(--zone-end) - var(--zone-top));
+  }
+  main:has(.has-frame) #detail #art,
+  main:has(.has-frame) #detail:not(.current) #art {
+    top: var(--zone-center);
+    left: 22.5%;
+    --size: max(38px, min(25vw, 16dvh, calc(var(--zone-h) * 0.78)));
+  }
+  main:has(.has-frame) #detail.book #art {
+    left: 26%;
+  }
+  main:has(.has-frame) #detail.book.opened #art {
+    left: 33%;
+  }
+  main:has(.has-frame) #detail #info {
+    width: 43%;
+    left: 53%;
+    top: var(--zone-center);
+    bottom: auto;
+    transform: translateY(-50%);
+    text-align: left;
+    font-size: clamp(10px, 2.8vw, 14px);
+  }
+  main:has(.has-frame) #detail h1 {
+    font-size: clamp(15px, min(5.8vw, 3.7dvh), 40px);
+    -webkit-line-clamp: 2;
+  }
+  main:has(.has-frame) #detail #player,
+  main:has(.has-frame) #detail:not(.current) #player {
+    bottom: var(--deck-bottom);
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(94vw, 410px);
+  }
+  main:has(.has-frame) #detail #player #caption {
+    display: block;
+  }
+  main:has(.has-frame) #detail #player :is(button, a):not(#edit) {
+    width: clamp(26px, 8.25vw, 39px);
+  }
+  main:has(.has-frame) #gallery {
+    --tile: min(18.3vw, 12dvh);
+    top: calc((var(--zone-top) + 39px + 94dvh - var(--height) * 1.25) / 2);
+    width: 100%;
+  }
+  main:has(.has-frame) #detail.current #audioStatus {
+    bottom: auto;
+    top: calc(100% + 20px);
+    text-align: center;
+  }
+}
+@media (max-width: 420px) {
+  #waves {
+    width: 2.65em;
+    margin: 0 0.1em;
+  }
+  #caption {
+    width: 4.6em;
+  }
+  #player :is(a, button) {
+    width: 28px;
+  }
+}
+@media (max-width: 355px) and (orientation: portrait) {
+  main:has(.has-frame) #detail.current #player #caption {
+    display: none;
+  }
+  main:has(.has-frame) #detail.current #player {
+    justify-content: space-between;
+  }
+  main:has(.has-frame) #detail.current #player button:not(#edit) {
+    width: 9.7vw;
+  }
+}
+@media (max-height: 555px) and (orientation: landscape) {
+  main {
+    --deck-width: clamp(206px, 33vw, 340px);
+    --deck-bottom: 24%;
+  }
+  main:has(.has-frame) #mediaDock,
+  main:has(.has-frame) #detail.current:not([hidden]) ~ #mediaDock {
+    top: max(4px, calc(40% - 118px));
+    bottom: auto;
+    gap: 4px;
+  }
+  main:has(.has-frame) #nowBar {
+    height: 30px;
+  }
+  main:has(.has-frame) header {
+    width: calc(94% - var(--deck-width));
+    left: 2%;
+  }
+  main:has(.has-frame) .tools time {
+    display: none;
+  }
+  main:has(.has-frame) #views {
+    left: 55%;
+  }
+  main:has(.has-frame) #detail #art,
+  main:has(.has-frame) #detail:not(.current) #art {
+    left: 41%;
+    top: 37%;
+    --size: min(18vw, 26vh);
+  }
+  main:has(.has-frame) #detail #player,
+  main:has(.has-frame) #detail:not(.current) #player {
+    left: 40%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: 33%;
+    width: max-content;
+  }
+  main:has(.has-frame) #info {
+    width: 26%;
+    bottom: 43%;
+    left: 2%;
+    text-align: left;
+  }
+  main:has(.has-frame) #detail.current #audioStatus {
+    bottom: calc(100% + 4px);
+    width: 100%;
+  }
+  #audioStatus {
+    width: 144px;
   }
 }

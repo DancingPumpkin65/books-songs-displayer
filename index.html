@@ -93,17 +93,74 @@
             title="Open in catalog"
             ><i data-lucide="arrow-up-right"></i
           ></a>
+          <div id="waves" aria-hidden="true"></div>
+          <div id="audioStatus" role="status" hidden></div>
           <button id="prev" title="Previous">
             <i data-lucide="skip-back"></i>
           </button>
-          <button id="play" title="Play"><i data-lucide="play"></i></button>
+          <button
+            id="play"
+            title="Play"
+            aria-label="Play"
+            aria-describedby="audioStatus"
+          >
+            <i data-lucide="play"></i>
+          </button>
           <button id="openBook" title="Open book" aria-label="Open book">
             <i data-lucide="book-open"></i>
           </button>
           <button id="next" title="Next">
             <i data-lucide="skip-forward"></i>
           </button>
-          <progress value="0" max="1"></progress>
+          <button
+            id="volume"
+            title="Volume"
+            aria-label="Volume"
+            aria-controls="volumePanel"
+            aria-expanded="false"
+          ></button>
+          <div id="volumePanel" hidden>
+            <input
+              id="volumeLevel"
+              type="range"
+              min="0"
+              max="100"
+              aria-label="Volume level"
+            />
+          </div>
+          <button
+            id="closePlayer"
+            title="Stop playback"
+            aria-label="Stop playback"
+            hidden
+          >
+            <i data-lucide="x"></i>
+          </button>
+          <progress value="0" max="1" aria-hidden="true"></progress>
+          <input
+            type="range"
+            id="seek"
+            aria-label="Seek"
+            min="0"
+            max="1000"
+            value="0"
+            hidden
+          />
+          <div id="timing" hidden>
+            <span id="elapsed"></span><span id="total"></span>
+          </div>
+        </div>
+      </section>
+      <section id="mediaDock" aria-label="YouTube player" hidden>
+        <div id="provider"></div>
+        <div id="nowBar" hidden>
+          <button id="nowToggle" title="Play">
+            <i data-lucide="play"></i>
+          </button>
+          <button id="nowPlaying" title="Show this song"></button>
+          <button id="nowStop" title="Stop" aria-label="Stop playback">
+            <i data-lucide="x"></i>
+          </button>
         </div>
       </section>
       <section id="rack" aria-label="Collection">
@@ -133,18 +190,6 @@
           <button id="resetAvatar" hidden>Reset photo</button>
         </div>
         <button id="new">Add song or book</button>
-        <label class="upload" id="importAudio"
-          ><i data-lucide="folder-open"></i>Match local songs<input
-            id="audioFiles"
-            type="file"
-            multiple
-            accept="audio/*"
-        /></label>
-        <div id="matches" hidden>
-          <p></p>
-          <div></div>
-          <button id="confirmMatches">Save matches</button>
-        </div>
         <input
           id="filter"
           type="search"
@@ -152,23 +197,6 @@
           aria-label="Filter library"
         />
         <div id="items"></div>
-      </section>
-      <section id="listen" hidden>
-        <div id="songCard"></div>
-        <p>
-          Choose an audio file once to play this song here. It stays on this
-          device.
-        </p>
-        <label class="upload"
-          ><i data-lucide="headphones"></i>Choose audio and play<input
-            id="playFile"
-            type="file"
-            accept="audio/*"
-        /></label>
-        <a id="youtube" target="_blank" rel="noopener noreferrer"
-          >Search YouTube Music <i data-lucide="arrow-up-right"></i
-        ></a>
-        <button id="spin">Preview record animation</button>
       </section>
       <form hidden>
         <div id="find">
@@ -207,12 +235,15 @@
             /></label>
           </div>
         </div>
-        <div id="sound">
-          <label class="upload"
-            >Attach audio<input id="file" type="file" accept="audio/*" /></label
-          ><span id="filename"></span
-          ><button type="button" id="detach">Remove audio</button>
-        </div>
+        <label id="videoField"
+          >YouTube link <span>Optional</span>
+          <input
+            id="videoURL"
+            type="url"
+            placeholder="Find automatically by title and artist"
+            autocomplete="off"
+          />
+        </label>
         <p>Saved in this browser on this device.</p>
         <footer>
           <button id="remove" type="button">Remove</button
@@ -221,7 +252,6 @@
       </form>
       <output role="alert"></output>
     </dialog>
-    <audio></audio>
     <script type="module" src="/main.js"></script>
   </body>
 </html>

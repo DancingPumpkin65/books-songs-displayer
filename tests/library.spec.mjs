@@ -4,22 +4,11 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".tile.focus")).toHaveCount(1);
 });
-test("browse a record, spin, switch to a book and return", async ({
-  page,
-  hasTouch,
-}) => {
+test("switch to a book and return", async ({ page, hasTouch }) => {
   const press = async (selector) =>
     hasTouch ? page.locator(selector).tap() : page.locator(selector).click();
   await press(".tile.focus");
   await expect(page.locator("h1")).toHaveText(/stupid song/i);
-  await press("#play");
-  await expect(page.locator("#youtube")).toHaveAttribute(
-    "href",
-    /Olivia%20Rodrigo%20stupid%20song/i,
-  );
-  await press("#spin");
-  await expect(page.locator("#play")).toHaveAttribute("title", "Pause");
-  await press("#play");
   await press("#next");
   await expect(page.locator("h1")).not.toHaveText(/stupid song/i);
   await press("#prev");

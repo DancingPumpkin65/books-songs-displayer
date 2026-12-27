@@ -1,14 +1,14 @@
 import { snapshot, exchange } from "./swap.js";
 import { createCarousel } from "./carousel.js";
-import { loadCollection, persist, readSound } from "./storage.js";
+import { createPlayer } from "./player.js";
+import { songKey } from "./catalog.js";
+import { loadCollection, persist } from "./storage.js";
 import {
   createIcons,
   CloudSun,
   BookOpen,
   ArrowDownUp,
   Camera,
-  Headphones,
-  FolderOpen,
   Plus,
   Pencil,
   ArrowUpRight,
@@ -18,6 +18,9 @@ import {
   Pause,
   X,
   Search,
+  Volume1,
+  Volume2,
+  VolumeX,
 } from "lucide";
 import initial from "./library.json";
 import { setupEditor } from "./editor.js";
@@ -30,8 +33,6 @@ const icons = () =>
       BookOpen,
       ArrowDownUp,
       Camera,
-      Headphones,
-      FolderOpen,
       Plus,
       Pencil,
       ArrowUpRight,
@@ -41,6 +42,9 @@ const icons = () =>
       Pause,
       X,
       Search,
+      Volume1,
+      Volume2,
+      VolumeX,
     },
   });
 icons();
@@ -65,13 +69,25 @@ const palette =
   "b5acae a95335 73675a 78763e ccc9ce 404255 91aaba b8a252 a95d38 d8b7ad eee7e6 13121b 171525 d36ba3 813142 a45832 35578a 232230 c8bcbe 904e32 930f37 e1d5d3 34323b ab8461 774055 353843 535259 e5dfd2 767644 a21831 89a9b8 a21932 76a5a8 ae5169 244772 a5654b 2b356b a91d2c eee1e0 a25037 317659 ad1f31 73341c c12143".split(
     " ",
   );
-const items = await loadCollection(
-  initial.map((item, i) => ({
-    ...item,
-    color: item.color || "#" + palette[i],
-    image: item.image,
-  })),
+const knownSongs = new Map(
+  initial
+    .filter((item) => item.youtubeId)
+    .map((item) => [songKey(item), item.youtubeId]),
 );
+function withKnownSong(item) {
+  if (item.type !== "song" || item.youtubeId) return item;
+  const youtubeId = knownSongs.get(songKey(item));
+  return youtubeId ? { ...item, youtubeId } : item;
+}
+const items = (
+  await loadCollection(
+    initial.map((item, i) => ({
+      ...item,
+      color: item.color || "#" + palette[i],
+      image: item.image,
+    })),
+  )
+).map(withKnownSong);
 let index = Math.min(5, items.length - 1),
   wall = true;
 const gallery = $("#gallery"),
@@ -79,9 +95,27 @@ const gallery = $("#gallery"),
   detail = $("#detail"),
   rack = $("#rack"),
   spines = $("#spines"),
-  tip = $("#tip"),
-  audio = $("audio");
+  tip = $("#tip");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const player = createPlayer({
+  icons,
+  onOpen: (item) => select(items.indexOf(item)),
+  onFound(found, data) {
+    // A lookup can finish after the entry has changed.
+    const item = items.find((x) => x.id === found.id);
+    if (!item || item.title !== found.title || item.artist !== found.artist)
+      return;
+    Object.assign(item, data);
+    persist(items, items).catch(() => {});
+  },
+  onEnded(item) {
+    const songs = items.filter((x) => x.type === "song");
+    const next = songs[(songs.indexOf(item) + 1) % songs.length];
+    if (!next || next === item) return;
+    if (!wall && items[index] === item) select(items.indexOf(next));
+    player.start(next);
+  },
+});
 const picture = (item) => item.custom || item.image;
 const img = (item) => {
   const el = new Image();
@@ -110,6 +144,7 @@ const lastViewed = { song: "s5", book: "s28" };
 let swapped = localStorage.getItem("layout") === "books";
 const upper = () => (swapped ? "book" : "song");
 const lower = () => (swapped ? "song" : "book");
+const rowItems = (type) => items.filter((item) => item.type === type);
 const carousel = createCarousel({
   gallery,
   track,
@@ -126,12 +161,13 @@ const carousel = createCarousel({
 function draw() {
   tip.hidden = true;
   spines.replaceChildren();
-  const bottom = items.filter((x) => x.type === lower());
-  const top = items.filter((x) => x.type === upper());
+  const bottom = rowItems(lower());
+  const top = rowItems(upper());
   const emptyRack = $("#emptyRack");
   emptyRack.hidden = bottom.length > 0;
   emptyRack.textContent = "Add a " + lower();
   rack.hidden = !bottom.length;
+  rack.classList.toggle("records", swapped);
   rack.setAttribute("aria-label", swapped ? "Song shelf" : "Bookshelf");
   gallery.setAttribute("aria-label", swapped ? "Book covers" : "Song covers");
   gallery.classList.toggle("books", swapped);
@@ -163,7 +199,15 @@ function draw() {
       artist = document.createElement("span");
     title.textContent = item.title;
     artist.textContent = item.artist;
-    spine.append(title, artist);
+    if (item.type === "song") {
+      const face = document.createElement("div");
+      face.className = "sleeve-face";
+      face.append(img(item));
+      const edge = document.createElement("div");
+      edge.className = "sleeve-edge";
+      edge.append(title, artist);
+      spine.append(face, edge);
+    } else spine.append(title, artist);
     spine.onpointerenter = (e) => {
       if (e.pointerType !== "mouse" || e.buttons) return;
       tip.replaceChildren(item.title, artist.cloneNode(true));
@@ -180,7 +224,31 @@ function draw() {
     spines.append(spine);
   });
   rack.scrollLeft = 0;
+  positionSleeves();
   carousel.populate(top, lastViewed[upper()]);
+}
+// The vanishing point stays centered on the visible shelf as the row scrolls.
+function positionSleeves() {
+  if (!swapped || rack.hidden) return;
+  const center = rack.scrollLeft + rack.clientWidth / 2;
+  const rows = Array.from(spines.children, (el) => ({
+    el,
+    left: el.offsetLeft,
+    width: el.offsetWidth,
+  }));
+  const height = spines.firstElementChild.offsetHeight;
+  for (const { el, left, width } of rows) {
+    const distance = center - left - width / 2;
+    el.classList.toggle("from-right", distance < 0);
+    // Widen the visible face gradually, keeping distant covers compact.
+    const spread = 0.34 * Math.tanh((Math.abs(distance) / height) * 1.85);
+    el.style.setProperty("--angle", spread.toFixed(4));
+    el.style.setProperty("--to-center", Math.abs(distance) + "px");
+    el.style.setProperty(
+      "--depth",
+      String(Math.max(0, Math.round(innerWidth - Math.abs(distance)))),
+    );
+  }
 }
 function currentSpine(i) {
   return Array.from(spines.children).find(
@@ -199,6 +267,7 @@ function revealSpine(i) {
 window.addEventListener("resize", () => {
   tip.hidden = true;
   if (!wall) revealSpine(index);
+  positionSleeves();
 });
 rack.addEventListener(
   "wheel",
@@ -216,7 +285,10 @@ rack.addEventListener(
   },
   { passive: false },
 );
-rack.onscroll = () => (tip.hidden = true);
+rack.onscroll = () => {
+  tip.hidden = true;
+  positionSleeves();
+};
 let drag;
 rack.onpointerdown = (e) => {
   if (e.pointerType === "mouse" && e.button === 0)
@@ -251,7 +323,6 @@ $("#swap").onclick = () => {
   const before = snapshot();
   track.getAnimations().forEach((a) => a.cancel());
   if (wall && carousel.centered()) lastViewed[upper()] = carousel.centered().id;
-  if (!wall) stop();
   swapped = !swapped;
   localStorage.setItem("layout", swapped ? "books" : "songs");
   wall = true;
@@ -273,7 +344,7 @@ const animate = (el, frames, duration, delay = 0) => {
 };
 function mode(isWall) {
   wall = isWall;
-  const hasWall = items.some((x) => x.type === upper());
+  const hasWall = rowItems(upper()).length > 0;
   gallery.hidden = !wall || !hasWall;
   $("#empty").hidden = !wall || hasWall;
   detail.hidden = wall || !items.length;
@@ -284,13 +355,8 @@ function mode(isWall) {
   carousel.updateMotion();
 }
 function showWall(intro = false) {
-  stop();
   mode(true);
-  if (!intro)
-    carousel.populate(
-      items.filter((x) => x.type === upper()),
-      lastViewed[upper()],
-    );
+  if (!intro) carousel.populate(rowItems(upper()), lastViewed[upper()]);
   if (!gallery.hidden)
     animate(
       track,
@@ -300,43 +366,6 @@ function showWall(intro = false) {
       ],
       intro ? 850 : 425,
     );
-}
-let audioURL,
-  readySound,
-  playRequest = 0;
-function prepareSound(item) {
-  if (!item.audio) return;
-  const token = playRequest;
-  // Resolve the local file while the record is sliding out. Once ready,
-  // Play can call the media element directly from the user's tap.
-  readySound = readSound(item.audio)
-    .then((file) => {
-      if (token !== playRequest) return;
-      audioURL = URL.createObjectURL(file);
-      audio.src = audioURL;
-    })
-    .catch(() => {});
-}
-function playing(active) {
-  detail.classList.toggle("playing", active);
-  const label = active ? "Pause" : "Play";
-  $("#play").title = label;
-  $("#play").ariaLabel = label;
-  $("#play").innerHTML = active
-    ? '<i data-lucide="pause"></i>'
-    : '<i data-lucide="play"></i>';
-  icons();
-}
-function stop() {
-  playRequest++;
-  audio.pause();
-  audio.removeAttribute("src");
-  audio.load();
-  if (audioURL) URL.revokeObjectURL(audioURL);
-  audioURL = null;
-  readySound = null;
-  playing(false);
-  $("progress").value = 0;
 }
 function returnCover() {
   if (reduced.matches || detail.hidden) return;
@@ -464,8 +493,7 @@ function select(i, source) {
   const start = origin?.getBoundingClientRect();
   const side = origin?.classList.contains("spine");
   index = i;
-  stop();
-  prepareSound(item);
+  player.select(item);
   cancelBook();
   setOpen(false);
   mode(false);
@@ -478,7 +506,7 @@ function select(i, source) {
   $("#album").textContent = item.album || item.type;
   $("#titlePage span").textContent = item.title;
   $("#titlePage small").textContent = item.artist;
-  $("#caption").title = item.audio?.name || item.title;
+  $("#caption").title = item.title;
   $("#caption").replaceChildren();
   for (const [tag, val] of [
     ["div", item.title],
@@ -494,8 +522,6 @@ function select(i, source) {
     : "none";
   $("#edit").style.backgroundColor = item.color;
   $("#art").style.setProperty("--label", item.color);
-  $("#link").hidden = !item.link;
-  $("#link").href = item.link || "";
   const rect = $("#cover").getBoundingClientRect();
   const dx = start
     ? start.x + start.width / 2 - rect.x - rect.width / 2
@@ -556,61 +582,24 @@ $("#shelf").onclick = () => {
   else select(i);
 };
 function skip(delta) {
-  const same = items.filter((item) => item.type === items[index].type);
+  const resume = player.isPlaying();
+  const same = rowItems(items[index].type);
   const i = same.indexOf(items[index]);
   const next = same[(i + delta + same.length) % same.length];
-  const resume = !audio.paused && !!next.audio;
+
   select(items.indexOf(next));
-  if (resume) play();
+  if (resume) player.play();
 }
 $("#prev").onclick = () => skip(-1);
 $("#next").onclick = () => skip(1);
-audio.ontimeupdate = () =>
-  ($("progress").value = audio.currentTime / audio.duration || 0);
-audio.onended = () => playing(false);
-function spin() {
-  $("#caption small").textContent = "Visual only";
-  playing(true);
-}
-async function play() {
-  const item = items[index];
-  if (!item || wall || item.type !== "song") return;
-  if (detail.classList.contains("playing")) {
-    audio.pause();
-    playing(false);
-    $("#caption small").textContent = item.artist;
-    return;
-  }
-  if (!item.audio) return editor.listen(item);
-  const request = playRequest;
-  try {
-    if (!audioURL) {
-      await readySound;
-      if (request !== playRequest) return;
-      if (!audioURL) throw new Error("Missing audio");
-    }
-    await audio.play();
-    if (request === playRequest) playing(true);
-  } catch (error) {
-    if (request !== playRequest) return;
-    if (error.name === "NotAllowedError") {
-      $("#caption small").textContent = "Tap Play again";
-      return;
-    }
-    editor.open(item, "This audio could not play. Choose another file.");
-  }
-}
-$("#play").onclick = play;
 const editor = setupEditor({
   items,
   img,
   select,
-  play,
-  spin,
   async save(next, id) {
-    const records = await persist(items, next);
+    const records = await persist(items, next.map(withKnownSong));
     items.splice(0, items.length, ...records);
-    stop();
+    player.sync(items);
     mode(true);
     draw();
     if (items.length)

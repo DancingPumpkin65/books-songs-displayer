@@ -1,5 +1,5 @@
 import { get, set, del } from "idb-keyval";
-import { matchFiles } from "./storage.js";
+import { videoId } from "./catalog.js";
 
 const $ = (s) => document.querySelector(s);
 const dialog = $("dialog");
@@ -63,10 +63,9 @@ async function photo(file, size) {
     bitmap.close();
   }
 }
-export function setupEditor({ items, img, save, select, play, spin }) {
+export function setupEditor({ items, img, save, select }) {
   let draft, editing, controller;
   function show(manage) {
-    $("#listen").hidden = true;
     $("form").hidden = manage;
     $("#manage").hidden = !manage;
     message("");
@@ -74,11 +73,10 @@ export function setupEditor({ items, img, save, select, play, spin }) {
     dialog.scrollTop = 0;
   }
   function preview() {
+    $("#videoField").hidden = type.value !== "song";
+    $("#videoURL").disabled = type.value !== "song";
     $("#preview").replaceChildren(img({ ...draft, title: $("#title").value }));
     $("#restore").hidden = !draft.custom;
-    $("#filename").textContent = draft.audio?.name || "";
-    $("#detach").hidden = !draft.audio;
-    $("#sound").hidden = type.value === "book";
     $("#by").textContent = type.value === "book" ? "Author" : "Artist";
     query.placeholder =
       type.value === "book"
@@ -103,6 +101,9 @@ export function setupEditor({ items, img, save, select, play, spin }) {
     $("#title").value = item?.title || "";
     $("#creator").value = item?.artist || "";
     $("#color").value = draft.color;
+    $("#videoURL").value = item?.youtubeId
+      ? "https://www.youtube.com/watch?v=" + item.youtubeId
+      : "";
     type.value = draft.type;
     type.disabled = editing;
     preview();
@@ -159,57 +160,11 @@ export function setupEditor({ items, img, save, select, play, spin }) {
     await del("avatar");
     avatar(null);
   };
-  function clearMatches() {
-    $("#matches").hidden = true;
-    $("#matches div").replaceChildren();
-    $("#confirmMatches").onclick = null;
-    $("#audioFiles").value = "";
-  }
-  $("#audioFiles").onchange = (e) => {
-    const files = Array.from(e.target.files);
-    const matches = matchFiles(items, files);
-    clearMatches();
-    $("#matches").hidden = false;
-    $("#matches p").textContent = matches.length
-      ? "Choose the files to save in this browser. " +
-        matches.length +
-        " of " +
-        files.length +
-        " matched."
-      : "No matches. Use a song title or “Artist - Title” as the filename. Songs with audio are skipped.";
-    $("#confirmMatches").hidden = !matches.length;
-    matches.forEach(({ item, file }) => {
-      const label = document.createElement("label");
-      const check = document.createElement("input");
-      check.type = "checkbox";
-      check.checked = true;
-      label.append(check, file.name + " → " + item.title);
-      $("#matches div").append(label);
-    });
-    $("#confirmMatches").onclick = async () => {
-      const choices = matches.filter(
-        (_, i) => $("#matches div").children[i].firstChild.checked,
-      );
-      if (!choices.length) return clearMatches();
-      const next = items.map((item) => {
-        const match = choices.find((x) => x.item === item);
-        return match ? { ...item, audio: match.file } : item;
-      });
-      $("#confirmMatches").disabled = true;
-      try {
-        await commit(next, choices[0].item.id);
-      } finally {
-        $("#confirmMatches").disabled = false;
-      }
-    };
-  };
   $("#filter").oninput = filter;
   $("#new").onclick = () => open();
   $("#close").onclick = () => dialog.close();
   dialog.onclose = () => {
     cancel();
-    clearMatches();
-    $("#playFile").value = "";
   };
   dialog.onclick = (e) => {
     if (e.target !== dialog) return;
@@ -226,6 +181,7 @@ export function setupEditor({ items, img, save, select, play, spin }) {
     cancel();
     draft.type = type.value;
     draft.image = draft.album = draft.link = "";
+    $("#videoURL").value = "";
     preview();
   };
   query.oninput = cancel;
@@ -251,6 +207,7 @@ export function setupEditor({ items, img, save, select, play, spin }) {
         results.append(
           row(item, img, () => {
             Object.assign(draft, item);
+            $("#videoURL").value = "";
             delete draft.custom;
             $("#title").value = item.title;
             $("#creator").value = item.artist;
@@ -286,15 +243,6 @@ export function setupEditor({ items, img, save, select, play, spin }) {
       if (target === draft) $("#save").disabled = false;
     }
   };
-  $("#file").onchange = (e) => {
-    draft.audio = e.target.files[0];
-    preview();
-  };
-  $("#detach").onclick = () => {
-    delete draft.audio;
-    $("#file").value = "";
-    preview();
-  };
   async function commit(next, id) {
     try {
       $("#save").disabled = true;
@@ -321,7 +269,18 @@ export function setupEditor({ items, img, save, select, play, spin }) {
     if (!draft.title) return message("Enter a title.");
     draft.artist = $("#creator").value.trim();
     draft.color = $("#color").value;
-    if (draft.type === "book") delete draft.audio;
+    const provided = $("#videoURL").value.trim();
+    const id = videoId(provided);
+    if (provided && !id)
+      return message(
+        "Enter a YouTube video link, or leave it blank for automatic matching.",
+      );
+    const original = editing && items.find((x) => x.id === draft.id);
+    const renamed =
+      original &&
+      (original.title !== draft.title || original.artist !== draft.artist);
+    if (id && !(renamed && id === original.youtubeId)) draft.youtubeId = id;
+    else delete draft.youtubeId;
     const next = editing
       ? items.map((x) => (x.id === draft.id ? draft : x))
       : [...items, draft];
@@ -329,32 +288,6 @@ export function setupEditor({ items, img, save, select, play, spin }) {
   };
   return {
     open,
-    listen(item) {
-      $("h2").textContent = "Play song";
-      show(false);
-      $("form").hidden = true;
-      $("#listen").hidden = false;
-      $("#songCard").replaceChildren(
-        img(item),
-        item.title + " — " + item.artist,
-      );
-      $("#youtube").href =
-        "https://music.youtube.com/search?q=" +
-        encodeURIComponent(item.artist + " " + item.title);
-      $("#spin").onclick = () => {
-        dialog.close();
-        spin();
-      };
-      $("#playFile").onchange = async (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const next = items.map((x) =>
-          x === item ? { ...item, audio: file } : x,
-        );
-        if (await commit(next, item.id)) play();
-      };
-      $("#youtube").focus();
-    },
     manage() {
       $("h2").textContent = "Library";
       $("#filter").value = "";

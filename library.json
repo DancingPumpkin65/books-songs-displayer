@@ -6,7 +6,8 @@
     "artist": "Adele",
     "album": "Easy On Me",
     "image": "/covers/0.jpg",
-    "link": "https://www.deezer.com/track/1522223672"
+    "link": "https://music.apple.com/us/album/easy-on-me/1590035691?i=1590036021",
+    "youtubeId": "U3ASj1L6_sY"
   },
   {
     "id": "s1",
@@ -15,7 +16,8 @@
     "artist": "Rihanna",
     "album": "Unapologetic (Deluxe)",
     "image": "/covers/1.jpg",
-    "link": "https://www.deezer.com/track/62376284"
+    "link": "https://music.apple.com/us/album/diamonds/1444320940?i=1444321282",
+    "youtubeId": "lWA2pjMjpBs"
   },
   {
     "id": "s2",
@@ -24,7 +26,8 @@
     "artist": "HUNTR/X",
     "album": "KPop Demon Hunters (Soundtrack from the Netflix Film)",
     "image": "/covers/2.jpg",
-    "link": "https://www.deezer.com/track/3412534581"
+    "link": "https://music.apple.com/us/album/golden/1820264137?i=1820264150",
+    "youtubeId": "yebNIHKAC4A"
   },
   {
     "id": "s3",
@@ -33,7 +36,8 @@
     "artist": "sombr",
     "album": "back to friends",
     "image": "/covers/3.jpg",
-    "link": "https://www.deezer.com/track/3151351511"
+    "link": "https://music.apple.com/us/album/back-to-friends/1786481196?i=1786481197",
+    "youtubeId": "c8zq4kAn_O0"
   },
   {
     "id": "s4",
@@ -42,7 +46,8 @@
     "artist": "Taylor Swift",
     "album": "The Life of a Showgirl",
     "image": "/covers/4.jpg",
-    "link": "https://www.deezer.com/track/3579685431"
+    "link": "https://music.apple.com/us/album/the-fate-of-ophelia/6814997249?i=6814997402",
+    "youtubeId": "ko70cExuzZM"
   },
   {
     "id": "s5",
@@ -51,7 +56,8 @@
     "artist": "Olivia Rodrigo",
     "album": "you seem pretty sad for a girl so in love",
     "image": "/covers/5.jpg",
-    "link": "https://www.deezer.com/track/4078104881"
+    "link": "https://music.apple.com/us/album/stupid-song/1889992111?i=1889992115",
+    "youtubeId": "Rt9tW3cMLhI"
   },
   {
     "id": "s6",
@@ -60,7 +66,8 @@
     "artist": "Zara Larsson",
     "album": "Midnight Sun",
     "image": "/covers/6.jpg",
-    "link": "https://www.deezer.com/track/3401554271"
+    "link": "https://music.apple.com/us/album/midnight-sun/1817499239?i=1817499251",
+    "youtubeId": "uvY8fdgezLQ"
   },
   {
     "id": "s7",
@@ -69,7 +76,8 @@
     "artist": "sombr",
     "album": "undressed",
     "image": "/covers/7.jpg",
-    "link": "https://www.deezer.com/track/3278008371"
+    "link": "https://music.apple.com/us/album/undressed/1802084937?i=1802084938",
+    "youtubeId": "z0wT6CrEGYg"
   },
   {
     "id": "s8",
@@ -78,7 +86,8 @@
     "artist": "BLACKPINK",
     "album": "JUMP",
     "image": "/covers/8.jpg",
-    "link": "https://www.deezer.com/track/3454677991"
+    "link": "https://music.apple.com/us/album/jump/1824672650?i=1824672652",
+    "youtubeId": "CgCVZdcKcqY"
   },
   {
     "id": "s9",
@@ -87,7 +96,8 @@
     "artist": "The Weeknd",
     "album": "After Hours",
     "image": "/covers/9.jpg",
-    "link": "https://www.deezer.com/track/908604612"
+    "link": "https://music.apple.com/us/album/blinding-lights/1499378108?i=1499378607",
+    "youtubeId": "J7p4bzqLvCw"
   },
   {
     "id": "s10",
@@ -96,7 +106,8 @@
     "artist": "Taylor Swift",
     "album": "Midnights (The Til Dawn Edition)",
     "image": "/covers/10.jpg",
-    "link": "https://www.deezer.com/track/2300267775"
+    "link": "https://music.apple.com/us/album/midnight-rain/1649434004?i=1649434301",
+    "youtubeId": "Odh9ddPUkEY"
   },
   {
     "id": "s11",
@@ -105,7 +116,8 @@
     "artist": "Billie Eilish",
     "album": "Ocean Eyes",
     "image": "/covers/11.jpg",
-    "link": "https://www.deezer.com/track/136337268"
+    "link": "https://music.apple.com/us/album/ocean-eyes/1440898929?i=1440899467",
+    "youtubeId": "viimfQi_pUw"
   },
   {
     "id": "s12",
@@ -114,7 +126,8 @@
     "artist": "The Neighbourhood",
     "album": "I Love You.",
     "image": "/covers/12.jpg",
-    "link": "https://www.deezer.com/track/66506871"
+    "link": "https://music.apple.com/us/album/sweater-weather/635016635?i=635016640",
+    "youtubeId": "GCdwKhTtNNw"
   },
   {
     "id": "s13",
@@ -123,7 +136,8 @@
     "artist": "The Weeknd",
     "album": "Starboy (Deluxe)",
     "image": "/covers/13.jpg",
-    "link": "https://www.deezer.com/track/2189318417"
+    "link": "https://music.apple.com/us/album/starboy-feat-daft-punk/1440870373?i=1440870375",
+    "youtubeId": "34Na4j8AVgA"
   },
   {
     "id": "s14",
@@ -132,7 +146,8 @@
     "artist": "Billie Eilish",
     "album": "HIT ME HARD AND SOFT",
     "image": "/covers/14.jpg",
-    "link": "https://www.deezer.com/track/2801558062"
+    "link": "https://music.apple.com/us/album/wildflower/1739659134?i=1739659144",
+    "youtubeId": "IWKyykQBRKo"
   },
   {
     "id": "s15",
@@ -141,7 +156,8 @@
     "artist": "Chappell Roan",
     "album": "Good Luck, Babe!",
     "image": "/covers/15.jpg",
-    "link": "https://www.deezer.com/track/2728070371"
+    "link": "https://music.apple.com/us/album/good-luck-babe/1737497078?i=1737497080",
+    "youtubeId": "1RKqOmSkGgM"
   },
   {
     "id": "s16",
@@ -150,7 +166,8 @@
     "artist": "Post Malone",
     "album": "Spider-Man: Into the Spider-Verse (Soundtrack From & Inspired by the Motion Picture)",
     "image": "/covers/16.jpg",
-    "link": "https://www.deezer.com/track/602456552"
+    "link": "https://music.apple.com/us/album/sunflower-spider-man-into-the-spider-verse/1445949265?i=1445949267",
+    "youtubeId": "ApXoWvfEYVU"
   },
   {
     "id": "s17",
@@ -159,7 +176,8 @@
     "artist": "Harry Styles",
     "album": "As It Was",
     "image": "/covers/17.jpg",
-    "link": "https://www.deezer.com/track/1703487577"
+    "link": "https://music.apple.com/us/album/as-it-was/1615584999?i=1615585008",
+    "youtubeId": "H5v3kku4y6Q"
   },
   {
     "id": "s18",
@@ -168,7 +186,8 @@
     "artist": "Coldplay",
     "album": "Parachutes",
     "image": "/covers/18.jpg",
-    "link": "https://www.deezer.com/track/3128096"
+    "link": "https://music.apple.com/us/album/yellow/1122782080?i=1122782283",
+    "youtubeId": "yKNxeF4KMsY"
   },
   {
     "id": "s19",
@@ -177,7 +196,8 @@
     "artist": "SZA",
     "album": "SOS",
     "image": "/covers/19.jpg",
-    "link": "https://www.deezer.com/track/2055292087"
+    "link": "https://music.apple.com/us/album/snooze/1658650093?i=1658650499",
+    "youtubeId": "LDY_XyxBu8A"
   },
   {
     "id": "s20",
@@ -186,7 +206,8 @@
     "artist": "Alex Warren",
     "album": "Ordinary",
     "image": "/covers/20.jpg",
-    "link": "https://www.deezer.com/track/3210709941"
+    "link": "https://music.apple.com/us/album/ordinary/1793663382?i=1793663645",
+    "youtubeId": "u2ah9tWTkmk"
   },
   {
     "id": "s21",
@@ -195,7 +216,8 @@
     "artist": "Benson Boone",
     "album": "Beautiful Things (Alternate Versions)",
     "image": "/covers/21.jpg",
-    "link": "https://www.deezer.com/track/2674548842"
+    "link": "https://music.apple.com/us/album/beautiful-things/1724488123?i=1724488124",
+    "youtubeId": "Oa_RSwwpPaA"
   },
   {
     "id": "s22",
@@ -204,7 +226,8 @@
     "artist": "Taylor Swift",
     "album": "Lover",
     "image": "/covers/22.jpg",
-    "link": "https://www.deezer.com/track/737967302"
+    "link": "https://music.apple.com/us/album/lover/1468058165?i=1468058173",
+    "youtubeId": "-BjZmE2gtdo"
   },
   {
     "id": "s23",
@@ -213,7 +236,8 @@
     "artist": "Frank Ocean",
     "album": "Blonde",
     "image": "/covers/23.jpg",
-    "link": "https://www.deezer.com/track/717273862"
+    "link": "https://music.apple.com/us/album/pink-white/1146195596?i=1146195714",
+    "youtubeId": "9cHbvRUALrc"
   },
   {
     "id": "s24",
@@ -222,7 +246,8 @@
     "artist": "Olivia Rodrigo",
     "album": "SOUR",
     "image": "/covers/24.jpg",
-    "link": "https://www.deezer.com/track/1378342592"
+    "link": "https://music.apple.com/us/album/drivers-license/1560734944?i=1560735480",
+    "youtubeId": "ZmDBbnmKpqQ"
   },
   {
     "id": "s25",
@@ -231,7 +256,8 @@
     "artist": "Olivia Rodrigo",
     "album": "SOUR",
     "image": "/covers/25.jpg",
-    "link": "https://www.deezer.com/track/1378342582"
+    "link": "https://music.apple.com/us/album/traitor/1560735414?i=1560735421",
+    "youtubeId": "CRrf3h9vhp8"
   },
   {
     "id": "s26",
@@ -240,7 +266,8 @@
     "artist": "Taylor Swift",
     "album": "folklore",
     "image": "/covers/26.jpg",
-    "link": "https://www.deezer.com/track/1031382712"
+    "link": "https://music.apple.com/us/album/cardigan/1524801260?i=1524801580",
+    "youtubeId": "K-a8s8OLBSE"
   },
   {
     "id": "s27",
@@ -249,7 +276,8 @@
     "artist": "SIENNA SPIRO",
     "album": "Die On This Hill",
     "image": "/covers/27.jpg",
-    "link": "https://www.deezer.com/track/3584616411"
+    "link": "https://music.apple.com/us/album/die-on-this-hill/1841769601?i=1841769602",
+    "youtubeId": "5RNy_1odv20"
   },
   {
     "id": "s28",
@@ -266,7 +294,8 @@
     "artist": "Bruno Mars",
     "album": "The Romantic",
     "image": "/covers/29.jpg",
-    "link": "https://www.deezer.com/track/3867905081"
+    "link": "https://music.apple.com/us/album/risk-it-all/1866732792?i=1866732797",
+    "youtubeId": "lY5V4hSLWY8"
   },
   {
     "id": "s30",
@@ -275,7 +304,8 @@
     "artist": "Taylor Swift",
     "album": "The Life of a Showgirl",
     "image": "/covers/30.jpg",
-    "link": "https://www.deezer.com/track/3579685451"
+    "link": "https://music.apple.com/us/album/opalite/6814997249?i=6814997409",
+    "youtubeId": "1FVF-9KQiPo"
   },
   {
     "id": "s31",
@@ -300,7 +330,8 @@
     "artist": "Raye",
     "album": "WHERE IS MY HUSBAND!",
     "image": "/covers/33.jpg",
-    "link": "https://www.deezer.com/track/3548216281"
+    "link": "https://music.apple.com/us/album/where-is-my-husband/1838737596?i=1838737598",
+    "youtubeId": "rK5TyISxZ_M"
   },
   {
     "id": "s34",
@@ -309,7 +340,8 @@
     "artist": "Phoebe Bridgers",
     "album": "Stranger in the Alps",
     "image": "/covers/34.jpg",
-    "link": "https://www.deezer.com/track/397301582"
+    "link": "https://music.apple.com/us/album/motion-sickness/1256607808?i=1256607810",
+    "youtubeId": "9sfYpolGCu8"
   },
   {
     "id": "s35",
@@ -318,7 +350,8 @@
     "artist": "Lady Gaga",
     "album": "The Cure",
     "image": "/covers/35.jpg",
-    "link": "https://www.deezer.com/track/350720621"
+    "link": "https://music.apple.com/us/album/the-cure/1445051390?i=1445051404",
+    "youtubeId": "vp8VZe5kqEM"
   },
   {
     "id": "s36",
@@ -327,7 +360,8 @@
     "artist": "Harry Styles",
     "album": "Kiss All The Time. Disco, Occasionally.",
     "image": "/covers/36.jpg",
-    "link": "https://www.deezer.com/track/3881984641"
+    "link": "https://music.apple.com/us/album/american-girls/1870984032?i=1870984036",
+    "youtubeId": "o6jQo3-iCao"
   },
   {
     "id": "s37",
@@ -344,7 +378,8 @@
     "artist": "Wham!",
     "album": "LAST CHRISTMAS",
     "image": "/covers/38.jpg",
-    "link": "https://www.deezer.com/track/1036586"
+    "link": "https://music.apple.com/us/album/last-christmas/282658449?i=282658482",
+    "youtubeId": "bwNV7TAWN3M"
   },
   {
     "id": "s39",
@@ -353,7 +388,8 @@
     "artist": "Michael Bublé",
     "album": "Christmas (Deluxe 10th Anniversary Edition)",
     "image": "/covers/39.jpg",
-    "link": "https://www.deezer.com/track/3498124201"
+    "link": "https://music.apple.com/us/album/its-beginning-to-look-a-lot-like-christmas/669854820?i=669854831",
+    "youtubeId": "0bhsXykXxfg"
   },
   {
     "id": "s40",
@@ -362,7 +398,8 @@
     "artist": "Ariana Grande",
     "album": "Santa Tell Me",
     "image": "/covers/40.jpg",
-    "link": "https://www.deezer.com/track/90728983"
+    "link": "https://music.apple.com/us/album/santa-tell-me/1444319981?i=1444319982",
+    "youtubeId": "jnXxxKZ57Tw"
   },
   {
     "id": "s41",
@@ -371,7 +408,8 @@
     "artist": "Brenda Lee",
     "album": "Merry Christmas From Brenda Lee",
     "image": "/covers/41.jpg",
-    "link": "https://www.deezer.com/track/593706102"
+    "link": "https://music.apple.com/us/album/rockin-around-the-christmas-tree/1442732091?i=1442732095",
+    "youtubeId": "TFsZy9t-qDc"
   },
   {
     "id": "s42",
@@ -380,7 +418,8 @@
     "artist": "Nat King Cole",
     "album": "The Christmas Song",
     "image": "/covers/42.jpg",
-    "link": "https://www.deezer.com/track/555637642"
+    "link": "https://music.apple.com/us/album/the-christmas-song/716169111?i=716170526",
+    "youtubeId": "wKhRnZZ0cJI"
   },
   {
     "id": "s43",
@@ -389,7 +428,8 @@
     "artist": "Bobby Helms",
     "album": "Jingle Bells",
     "image": "/covers/43.jpg",
-    "link": "https://www.deezer.com/track/7810995"
+    "link": "https://music.apple.com/us/album/jingle-bell-rock/1768182683?i=1768182689",
+    "youtubeId": "Qe1Bj7qIang"
   },
   {
     "id": "b9780143127741",
