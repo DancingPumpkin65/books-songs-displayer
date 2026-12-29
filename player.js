@@ -208,12 +208,15 @@ export function createPlayer({ icons, onOpen, onFound, onEnded }) {
     else resume();
   }
 
-  async function start(item) {
+  let activeId, exclusions;
+  async function start(item, rejected = new Set()) {
     if (item?.type !== "song" || document.hidden || $("dialog").open) return;
     // Keep the already activated frame for automatic queue progression.
     // User skips and pending catalog requests get an isolated session below.
     if (phase === "ended" && ready && videoId(item.youtubeId)) {
       playing = item;
+      activeId = item.youtubeId;
+      exclusions = new Set();
       started = false;
       clearTimeout(seekTimer);
       seekTarget = null;
@@ -230,13 +233,21 @@ export function createPlayer({ icons, onOpen, onFound, onEnded }) {
     playing = item;
     update(
       "loading",
-      item.youtubeId ? "Loading player…" : "Finding this song…",
+      rejected.size
+        ? "Checking another version…"
+        : item.youtubeId
+          ? "Loading player…"
+          : "Finding this song…",
     );
     const valid = () => token === generation;
     try {
-      const [YT, id] = await Promise.all([officialPlayer(), findVideo(item)]);
+      const [YT, id] = await Promise.all([
+        officialPlayer(),
+        findVideo(item, rejected),
+      ]);
       if (!valid()) return;
-      if (!item.youtubeId) onFound(item, { youtubeId: id });
+      activeId = id;
+      exclusions = rejected;
       if (document.hidden || $("dialog").open) return stop();
       const mount = document.createElement("div");
       slot.replaceChildren(mount);
@@ -266,6 +277,8 @@ export function createPlayer({ icons, onOpen, onFound, onEnded }) {
             if (!valid() || !ready) return;
             if (data === YT.PlayerState.PLAYING) {
               if (document.hidden || $("dialog").open) return pause();
+              if (!started && playing.youtubeId !== activeId)
+                onFound(playing, { youtubeId: activeId });
               started = true;
               update("playing");
             }
@@ -282,11 +295,14 @@ export function createPlayer({ icons, onOpen, onFound, onEnded }) {
           onError: ({ data }) => {
             if (!valid()) return;
             if (data === 153) return fail("YouTube couldn’t verify this site.");
-            fail(
-              [100, 101, 150].includes(data)
-                ? "Embedding unavailable. Change the link in Edit song."
-                : "YouTube playback failed. Tap Play to retry.",
-            );
+            if ([100, 101, 150].includes(data)) {
+              const attempted = new Set(exclusions);
+              attempted.add(activeId);
+              if (attempted.size < 3 && !document.hidden && !$("dialog").open)
+                return start(playing, attempted);
+              return fail("Embedding unavailable. No more matching versions.");
+            }
+            fail("YouTube playback failed. Tap Play to retry.");
           },
         },
       });
@@ -295,7 +311,12 @@ export function createPlayer({ icons, onOpen, onFound, onEnded }) {
         if (valid() && !ready) fail("Player timed out. Tap Play to retry.");
       }, 15000);
     } catch (error) {
-      if (valid()) fail(error.message || "Player unavailable. Try again.");
+      if (valid())
+        fail(
+          rejected.size
+            ? "Embedding unavailable. No alternate confirmed. Tap Play to retry."
+            : error.message || "Player unavailable. Try again.",
+        );
     }
   }
   function play() {

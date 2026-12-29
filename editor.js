@@ -142,7 +142,18 @@ export function setupEditor({ items, img, save, select }) {
     $("#resetAvatar").hidden = !src;
     $("#library").classList.toggle("custom", !!src);
   }
-  get("avatar").then(avatar);
+  const savedAvatar = get("avatar").then(avatar);
+  if (location.host === "127.0.0.1:5174") {
+    savedAvatar.then(() => fetch("/desktop-user")).then(r => r.json()).then(username => {
+      name.value = $("#library span").textContent = username;
+      name.readOnly = true;
+      avatar("/desktop-face");
+      $("#avatar").disabled = true;
+      $("#profile .upload").title = "Linux account";
+      $("#resetAvatar").hidden = true;
+      $("#library").classList.add("desktop-user");
+    }).catch(() => {});
+  }
   $("#avatar").onchange = async (e) => {
     const file = e.target.files[0];
     if (!file) return;

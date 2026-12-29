@@ -1938,3 +1938,7 @@ main:has(.has-frame) #detail.current #audioStatus {
     width: 144px;
   }
 }
+@media (min-width: 1000px) { #library.desktop-user span { max-width: 22vw; } }
+#library.desktop-user img { background: #eeeafc; }
+#profile .upload:has(input:disabled) svg { display:none }
+#profile .upload:has(input:disabled) { pointer-events:none }

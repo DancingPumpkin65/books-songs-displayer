@@ -1,0 +1,9 @@
+[Unit]
+Description=Books and Songs wallpaper server
+[Service]
+WorkingDirectory=%h/Documents/books-songs-displayer/dist
+ExecStart=/usr/bin/python3 ../wallpaper/serve.py
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=default.target

@@ -177,12 +177,12 @@ async function verify(song, id, signal) {
 }
 
 const pending = new Map();
-export async function findVideo(item) {
+export async function findVideo(item, excluded = new Set()) {
   const known = videoId(item.youtubeId);
-  if (known) return known;
+  if (known && !excluded.has(known)) return known;
   if (!item.artist?.trim())
     throw new Error("Add an artist or YouTube link in Edit song.");
-  const key = songKey(item);
+  const key = JSON.stringify([songKey(item), [...excluded].sort()]);
   if (pending.has(key)) return pending.get(key);
   const resolve = async () => {
     const controller = new AbortController();
@@ -196,7 +196,9 @@ export async function findVideo(item) {
       const results = [audioDb, wikidata].map(async (provider) => {
         const candidates = await provider(song, controller.signal);
         let error;
-        for (const id of [...new Set(candidates)].slice(0, 3)) {
+        for (const id of [...new Set(candidates)]
+          .filter((id) => !excluded.has(id))
+          .slice(0, 3)) {
           if (!checks.has(id))
             checks.set(id, verify(song, id, controller.signal));
           try {
